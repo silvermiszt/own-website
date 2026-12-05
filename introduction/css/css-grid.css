@@ -1,0 +1,105 @@
+/* Bootstrap handles most of the styling.
+   This file only has the things Bootstrap can't do: the door and my colors. */
+
+body {
+  background-color: #d3ede9;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  color: #222222;
+}
+
+/* ---------- The door ---------- */
+
+.door-scene {
+  position: relative;
+  /* the door image is square, so the width follows the screen size */
+  width: min(620px, 95vw, 95vh);
+}
+
+/* multiply makes the white of JPG images disappear */
+.door-scene > img {
+  display: block;
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+
+.item {
+  position: absolute;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  mix-blend-mode: multiply;
+  transition: transform 0.2s ease;
+}
+
+.item img {
+  display: block;
+  width: 100%;
+}
+
+.item:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+/* label that pops up on hover */
+.item::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #f2c14e;
+  color: #222222;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: clamp(10px, 2.4vw, 14px);
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.item:hover::after {
+  opacity: 1;
+}
+
+/* positions are percentages of the door image: change left/top/width to move things */
+.nameplate { left: 36.6%; top: 24.7%; width: 31%; }
+.books     { left: 0;     top: 62%;   width: 40%; }
+.binder    { left: 60%;   top: 63%;   width: 37%; }
+.laptop    { left: 33.6%; top: 68.4%; width: 36%; }
+
+/* ---------- Bootstrap modal colors ---------- */
+
+.modal-header {
+  background-color: #1f4d4a;
+  color: #f2c14e;
+}
+
+.section-title {
+  color: rgb(182, 88, 0);
+  font-size: 1.2rem;
+}
+
+/* ---------- Modal content ---------- */
+
+.profile-pic {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.gallery-img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
