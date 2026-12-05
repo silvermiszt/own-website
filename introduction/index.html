@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Gabrielle Angela Veridiano">
+  <title>Gab's Personal Profile</title>
+
+  <!-- Bootstrap CSS (loads first, so my own CSS can change it) -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <!-- My own CSS -->
+  <link rel="stylesheet" href="css/css-grid.css?version=0.6">
+</head>
+<body class="d-flex align-items-center justify-content-center min-vh-100">
+
+  <!-- THE DOOR: only thing you see on the page -->
+  <!-- data-bs-toggle + data-bs-target = Bootstrap opens the modal with that id -->
+  <main class="door-scene">
+    <img src="images/door.jpg" alt="A teal door with items around it">
+
+    <button type="button" class="item nameplate" data-bs-toggle="modal" data-bs-target="#about" data-label="About me">
+      <img src="images/nameplate.jpg" alt="Gab nameplate - About me">
+    </button>
+    <button type="button" class="item books" data-bs-toggle="modal" data-bs-target="#favorites" data-label="Favorites">
+      <img src="images/books.jpg" alt="Stack of books - Favorites">
+    </button>
+    <button type="button" class="item binder" data-bs-toggle="modal" data-bs-target="#cards" data-label="Card collection">
+      <img src="images/binder.jpg" alt="Card binder - Card collection">
+    </button>
+    <button type="button" class="item laptop" data-bs-toggle="modal" data-bs-target="#lessons" data-label="Lessons">
+      <img src="images/laptop.jpg" alt="Laptop - Lessons and notes">
+    </button>
+  </main>
+
+  <!-- MODAL 1: About me (nameplate) -->
+  <div class="modal fade" id="about" tabindex="-1" aria-labelledby="aboutTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="aboutTitle">About Me</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <img src="images/hanni.jpg" alt="Gabrielle Angela Veridiano" class="profile-pic rounded-circle border border-3 border-warning">
+            <div>
+              <h3 class="h5 mb-1">Gabrielle Angela Veridiano</h3>
+              <p class="mb-0 text-warning-emphasis">Hi!~ You can call me Gab :]</p>
+            </div>
+          </div>
+
+          <h4 class="section-title">Education / Achievements</h4>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle mb-0">
+              <thead class="table-info">
+                <tr>
+                  <th>Level</th>
+                  <th>School</th>
+                  <th>Course/Strand</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>College</td>
+                  <td>Asia Pacific College</td>
+                  <td>BS in Computer Science with Specialization in Cybersecurity and Forensics</td>
+                </tr>
+                <tr>
+                  <td>Senior High School</td>
+                  <td>Pasay City National Science High School</td>
+                  <td>STEM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Favorites (books) -->
+  <div class="modal fade" id="favorites" tabindex="-1" aria-labelledby="favoritesTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="favoritesTitle">Favorites &amp; Interests</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-group mb-4">
+            <li class="list-group-item">Watch movies/series/youtube</li>
+            <li class="list-group-item">Play video games</li>
+            <li class="list-group-item">Read (fiction and non-fiction)</li>
+            <li class="list-group-item">Geek about the fandoms I'm in</li>
+          </ul>
+
+          <h4 class="section-title">Picture Gallery</h4>
+          <div class="row row-cols-2 row-cols-md-4 g-2">
+            <div class="col"><img src="images/jason.jpg" alt="Jason Todd" class="gallery-img rounded"></div>
+            <div class="col"><img src="images/claire.jpg" alt="Claire Redfield" class="gallery-img rounded"></div>
+            <div class="col"><img src="images/george.jpg" alt="George Harrison" class="gallery-img rounded"></div>
+            <div class="col"><img src="images/olivia.jpg" alt="Olivia Rodrigo" class="gallery-img rounded"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Card collection (binder) -->
+  <div class="modal fade" id="cards" tabindex="-1" aria-labelledby="cardsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="cardsTitle">Card Collection</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge text-bg-warning fs-6">Pokemon</span>
+            <span class="badge text-bg-warning fs-6">Lorcana</span>
+            <span class="badge text-bg-warning fs-6">League of Legends</span>
+          </div>
+          <!-- Add photos of your cards here later -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Lessons and notes (laptop) -->
+  <div class="modal fade" id="lessons" tabindex="-1" aria-labelledby="lessonsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="lessonsTitle">Lessons &amp; Notes</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <h4 class="section-title">IT Experience</h4>
+          <ul class="list-group mb-4">
+            <li class="list-group-item">Currently learning HTML, CSS, and GitHub</li>
+          </ul>
+
+          <h4 class="section-title">Learning Resources</h4>
+          <div class="list-group">
+            <a class="list-group-item list-group-item-action" href="https://www.w3schools.com/html/html_intro.asp" target="_blank" rel="noopener">W3Schools HTML Tutorial</a>
+            <a class="list-group-item list-group-item-action" href="https://github.com/silvermiszt/webprog-CF251-html-lessons" target="_blank" rel="noopener">My GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JavaScript (makes the modals open and close) -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- My own JavaScript (must come after Bootstrap) -->
+  <script src="js/script.js"></script>
+</body>
+</html>
