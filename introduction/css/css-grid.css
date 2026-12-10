@@ -1,105 +1,862 @@
-/* Bootstrap handles most of the styling.
-   This file only has the things Bootstrap can't do: the door and my colors. */
+/* =========================================================
+   COZY HAND-DRAWN DOORWAY THEME (Day/Night, Wall Blend, Bookshelf, Cards, Vinyl, Mailbox)
+   ========================================================= */
+
+:root {
+  --wall-base: #f7f4e4;
+  --wall-plank-line: rgba(95, 92, 82, 0.16);
+  --wall-plank-shade: rgba(185, 180, 162, 0.14);
+  --sky-top: #cfe9f7;
+  --sky-bottom: #e8f4fa;
+  --modal-header-bg: #1f4d4a;
+  --modal-accent: #f2c14e;
+  --paper-bg: #fffdf7;
+  --ink-color: #232323;
+}
+
+body.night-mode {
+  --wall-base: #c5c6cf;
+  --wall-plank-line: rgba(35, 38, 54, 0.28);
+  --wall-plank-shade: rgba(45, 50, 72, 0.18);
+  --sky-top: #141b33;
+  --sky-bottom: #263154;
+  --modal-header-bg: #162238;
+  --modal-accent: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 body {
-  background-color: #d3ede9;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-  color: #222222;
+  margin: 0;
+  padding: 0;
+  background-color: var(--wall-base);
+  font-family: 'Nunito', 'Lucida Sans', sans-serif;
+  color: var(--ink-color);
+  overflow-x: hidden;
+  transition: background-color 0.6s ease, color 0.4s ease;
 }
 
-/* ---------- The door ---------- */
+/* ---------- 1. Sky Backdrop (Top strip & ambient lighting) ---------- */
+.sky-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24vh;
+  min-height: 135px;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 85%, transparent 100%);
+  z-index: 0;
+  pointer-events: none;
+  transition: background 0.7s ease;
+  overflow: hidden;
+}
 
+.sky-celestial {
+  position: absolute;
+  top: 22px;
+  right: 8%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffd166;
+  box-shadow: 0 0 24px rgba(255, 209, 102, 0.75);
+  transition: all 0.7s ease;
+}
+
+body.night-mode .sky-celestial {
+  background: #fefae0;
+  box-shadow: -8px 2px 0 2px #f6e58d, 0 0 22px rgba(254, 250, 224, 0.55);
+  transform: rotate(-18deg) scale(0.92);
+}
+
+/* Twinkling stars at night */
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  background-image:
+    radial-gradient(2px 2px at 12% 28%, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 26% 18%, #ffeaa7, transparent),
+    radial-gradient(1.8px 1.8px at 42% 35%, #fff, transparent),
+    radial-gradient(2.2px 2.2px at 58% 15%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 73% 32%, #ffeaa7, transparent),
+    radial-gradient(2px 2px at 84% 20%, #fff, transparent);
+}
+
+body.night-mode .sky-stars {
+  opacity: 0.95;
+}
+
+/* Soft clouds during daytime */
+.sky-clouds {
+  transition: opacity 0.6s ease;
+}
+body.night-mode .sky-clouds {
+  opacity: 0.15;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 50px;
+  height: 18px;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.c1 { width: 70px; top: 28px; left: 14%; }
+.c1::before { width: 28px; height: 28px; top: -12px; left: 10px; }
+.c1::after { width: 22px; height: 22px; top: -8px; left: 34px; }
+
+.c2 { width: 56px; top: 44px; left: 62%; }
+.c2::before { width: 24px; height: 24px; top: -10px; left: 8px; }
+.c2::after { width: 18px; height: 18px; top: -6px; left: 28px; }
+
+/* ---------- 2. Seamless Clapboard Wall Stage ---------- */
+.wall-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 56px;
+  /* Horizontal clapboard siding lines matching the hand-drawn wall texture */
+  background-color: var(--wall-base);
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 54px,
+      var(--wall-plank-shade) 54px,
+      var(--wall-plank-shade) 62px,
+      var(--wall-plank-line) 63px,
+      transparent 64px
+    );
+  transition: background-color 0.6s ease;
+}
+
+/* ---------- 3. Top Controls: Day/Night Toggle & Vinyl Record Player ---------- */
+.top-controls {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.cozy-pill-btn, .vinyl-widget {
+  pointer-events: auto;
+  background: rgba(255, 253, 245, 0.92);
+  border: 2.5px solid #222;
+  border-radius: 999px;
+  box-shadow: 2px 3px 0 #222;
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Architects Daughter', cursive, sans-serif;
+  font-size: 0.92rem;
+  color: #222;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.3s ease;
+}
+
+.cozy-pill-btn:hover {
+  transform: translateY(-2px);
+  background: #fff9db;
+}
+
+/* Vinyl Player Widget */
+.vinyl-widget {
+  padding: 4px 14px 4px 6px;
+  cursor: default;
+}
+
+.vinyl-disc-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-record {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2b2d42 0%, #161822 70%, #0d0e14 100%);
+  border: 2px solid #111;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.vinyl-grooves {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.vinyl-label {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #f2c14e;
+  border: 1.5px solid #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #222;
+}
+
+.vinyl-spindle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Spinning animation when active */
+.vinyl-record.spinning {
+  animation: spinVinyl 3.2s linear infinite;
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.tonearm {
+  position: absolute;
+  top: 2px;
+  right: 0px;
+  width: 14px;
+  height: 3px;
+  background: #8d99ae;
+  border: 1px solid #222;
+  border-radius: 2px;
+  transform-origin: right center;
+  transform: rotate(-32deg);
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.vinyl-disc-btn.playing .tonearm {
+  transform: rotate(-8deg);
+}
+
+.vinyl-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.vinyl-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1f4d4a;
+}
+
+.vinyl-track {
+  font-size: 0.78rem;
+  color: #444;
+}
+
+/* ---------- 4. The Doorway Scene & Solid Opaque Items ---------- */
 .door-scene {
   position: relative;
-  /* the door image is square, so the width follows the screen size */
-  width: min(620px, 95vw, 95vh);
+  width: min(630px, 95vw, 88vh);
+  user-select: none;
 }
 
-/* multiply makes the white of JPG images disappear */
-.door-scene > img {
+/* Door base PNG (transparent outer background blends directly into clapboard wall!) */
+.door-base {
   display: block;
   width: 100%;
-  mix-blend-mode: multiply;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  transition: filter 0.6s ease;
 }
 
+body.night-mode .door-base {
+  filter: brightness(0.84) contrast(1.04);
+}
+
+/* Night-mode Awning Color Shift Overlay */
+.awning-night-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+body.night-mode .awning-night-overlay {
+  opacity: 1;
+}
+
+/* Porch Lamp & Warm Night Glow Cone */
+.porch-lamp-wrap {
+  position: absolute;
+  left: 20.5%;
+  top: 17%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.porch-lamp {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(1px 2px 0 rgba(0,0,0,0.2));
+}
+
+.lamp-glass {
+  transition: fill 0.5s ease, filter 0.5s ease;
+}
+
+body.night-mode .lamp-glass {
+  fill: #ffe875;
+  filter: drop-shadow(0 0 10px #ffd166);
+}
+
+.porch-glow-cone {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 290px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 224, 125, 0.52) 0%, rgba(255, 200, 87, 0.18) 52%, transparent 78%);
+  clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  z-index: 1;
+}
+
+body.night-mode .porch-glow-cone {
+  opacity: 1;
+}
+
+/* Interactive Items — NO mix-blend-mode: multiply so they stay 100% SOLID & OPAQUE! */
 .item {
   position: absolute;
+  z-index: 5;
   display: block;
   border: 0;
   padding: 0;
   background: none;
   cursor: pointer;
-  font-family: inherit;
-  mix-blend-mode: multiply;
-  transition: transform 0.2s ease;
+  font-family: 'Architects Daughter', cursive, sans-serif;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16));
 }
 
-.item img {
+.item img, .item svg {
   display: block;
   width: 100%;
+  height: auto;
 }
 
-.item:hover {
-  transform: scale(1.08) rotate(-2deg);
+.item:hover, .item:focus-visible {
+  transform: scale(1.07) rotate(-1.5deg);
+  outline: none;
 }
 
-/* label that pops up on hover */
+/* Cozy floating hover badge */
 .item::after {
   content: attr(data-label);
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: -12px;
   transform: translate(-50%, -50%);
   background-color: #f2c14e;
   color: #222222;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: clamp(10px, 2.4vw, 14px);
-  font-weight: bold;
+  border: 2px solid #222;
+  box-shadow: 2px 2px 0 #222;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: clamp(11px, 2.2vw, 13.5px);
+  font-weight: 700;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
   pointer-events: none;
+  z-index: 10;
 }
 
-.item:hover::after {
+.item:hover::after, .item:focus-visible::after {
   opacity: 1;
+  transform: translate(-50%, -65%);
 }
 
-/* positions are percentages of the door image: change left/top/width to move things */
-.nameplate { left: 36.6%; top: 24.7%; width: 31%; }
-.books     { left: 0;     top: 62%;   width: 40%; }
-.binder    { left: 60%;   top: 63%;   width: 37%; }
-.laptop    { left: 33.6%; top: 68.4%; width: 36%; }
+/* Exact Item Placements:
+   1. Nameplate centered on the middle rail of the door (matching Pic 4's "TAESAN" plaque!)
+   2. Books, Binder, Laptop solid & crisp along the bottom threshold
+   3. Mailbox standing beside the door on the left */
+.nameplate { left: 42.2%; top: 58.3%; width: 17.8%; }
+.books     { left: 14.5%; top: 69.5%; width: 22.5%; }
+.laptop    { left: 38.8%; top: 73.5%; width: 23.5%; }
+.binder    { left: 63.0%; top: 68.5%; width: 21.5%; }
+.mailbox   { left: 1.5%;  top: 56.5%; width: 16.5%; }
 
-/* ---------- Bootstrap modal colors ---------- */
+.mailbox-badge {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  background: #d95b59;
+  color: #fff;
+  border: 2px solid #222;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 5. Cozy Hand-Drawn Modals ---------- */
+.cozy-modal {
+  background-color: var(--paper-bg);
+  border: 3px solid #222;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 rgba(34, 34, 34, 0.85);
+  color: #222;
+}
 
 .modal-header {
-  background-color: #1f4d4a;
-  color: #f2c14e;
+  background-color: var(--modal-header-bg);
+  color: var(--modal-accent);
+  border-bottom: 2.5px solid #222;
+  font-family: 'Architects Daughter', cursive, sans-serif;
 }
 
 .section-title {
-  color: rgb(182, 88, 0);
-  font-size: 1.2rem;
+  color: #b65800;
+  font-family: 'Architects Daughter', cursive, sans-serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.65rem;
 }
 
-/* ---------- Modal content ---------- */
-
-.profile-pic {
-  width: 90px;
-  height: 90px;
-  object-fit: cover;
+.avatar-fallback {
+  width: 78px;
+  height: 78px;
+  background: linear-gradient(135deg, #a8dadc, #457b9d);
+  color: #fff;
+  font-family: 'Architects Daughter', cursive, sans-serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  flex-shrink: 0;
 }
 
-.gallery-img {
+/* ---------- 6. Miniature Scalloped Wooden Bookshelf (Pic 3 Reference) ---------- */
+.mini-bookshelf-wrapper {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* Scalloped popsicle-stick arch top matching reference photo 3 */
+.bookshelf-scallops {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  padding: 0 8px;
+  margin-bottom: -4px;
+}
+
+.bookshelf-scallops span {
+  height: 22px;
+  background: linear-gradient(180deg, #e5c69b 0%, #d4af7a 100%);
+  border: 2.5px solid #5c4028;
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+}
+
+.bookshelf-frame {
+  background: linear-gradient(180deg, #deb887 0%, #cfa46e 100%);
+  border: 3.5px solid #5c4028;
+  border-radius: 8px;
+  padding: 10px 10px 6px;
+  box-shadow: inset 0 0 18px rgba(74, 48, 24, 0.25), 3px 4px 0 #5c4028;
+}
+
+.shelf-row {
+  background: rgba(112, 74, 38, 0.28);
+  border-bottom: 7px solid #b58652;
+  box-shadow: 0 3px 0 #5c4028;
+  border-radius: 4px 4px 0 0;
+  padding: 8px 10px 0;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.shelf-row:last-child {
+  margin-bottom: 4px;
+}
+
+.shelf-tag {
+  font-family: 'Architects Daughter', cursive, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #3d2612;
+  background: rgba(255, 248, 231, 0.85);
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  border: 1.5px solid #5c4028;
+  margin-bottom: 6px;
+}
+
+.shelf-items {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 86px;
+  padding-bottom: 2px;
+  flex-wrap: wrap;
+}
+
+.book-spine {
+  position: relative;
+  width: 30px;
+  height: var(--spine-h, 74px);
+  background: var(--spine-color, #3a6ea5);
+  border: 2px solid #222;
+  border-radius: 3px 3px 1px 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  box-shadow: inset -3px 0 0 rgba(0,0,0,0.2), inset 2px 0 0 rgba(255,255,255,0.2);
+}
+
+.book-spine::before, .book-spine::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: rgba(255, 224, 130, 0.65);
+}
+.book-spine::before { top: 6px; }
+.book-spine::after  { bottom: 6px; }
+
+.book-spine:hover, .book-spine:focus {
+  transform: translateY(-6px) scale(1.04);
+  z-index: 15;
+  outline: none;
+}
+
+.spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fffdf7;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  max-height: 62px;
+}
+
+.shelf-tooltip {
+  position: absolute;
+  bottom: 108%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 175px;
+  background: #fffdf5;
+  color: #222;
+  border: 2px solid #222;
+  box-shadow: 2px 3px 0 #222;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 25;
+}
+
+.book-spine:hover .shelf-tooltip,
+.book-spine:focus .shelf-tooltip {
+  opacity: 1;
+}
+
+/* Miniature Trinkets on Shelf (Candles, Clock, Cactus from Pic 3) */
+.shelf-trinket {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-end;
+  padding-right: 4px;
+}
+
+.candles-trinket {
+  gap: 3px;
+}
+.candle {
+  width: 8px;
+  border: 1.5px solid #222;
+  border-radius: 2px 2px 0 0;
+  position: relative;
+}
+.candle::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 5px;
+  background: #ff9f1c;
+  border-radius: 50%;
+}
+.c-tall  { height: 28px; background: #f2c14e; }
+.c-mid   { height: 20px; background: #fff3b0; }
+.c-short { height: 15px; background: #e0fbfc; }
+
+.mini-clock {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f8f9fa;
+  border: 2.5px solid #4a4e69;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  position: relative;
+}
+.mini-clock::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background: #222;
+  top: 6px;
+  transform-origin: bottom center;
+  transform: rotate(35deg);
+}
+
+.cactus-trinket {
+  flex-direction: column;
+  align-items: center;
+}
+.mini-cactus {
+  width: 14px;
+  height: 18px;
+  background: #2a9d8f;
+  border: 1.8px solid #222;
+  border-radius: 8px 8px 0 0;
+}
+.mini-pot {
+  width: 20px;
+  height: 14px;
+  background: #e76f51;
+  border: 1.8px solid #222;
+  border-radius: 0 0 4px 4px;
+}
+
+/* ---------- 7. 3D CSS Card Flip Gallery ---------- */
+.card-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 16px;
+}
+
+.tcg-card-slot {
+  perspective: 1000px;
+  height: 250px;
+}
+
+.tcg-card-slot.hidden-card {
+  display: none;
+}
+
+.tcg-card {
   width: 100%;
-  height: 150px;
-  object-fit: cover;
-  transition: transform 0.3s ease, filter 0.3s ease;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
 }
 
-.gallery-img:hover {
-  transform: scale(1.05);
-  filter: brightness(1.1);
+.tcg-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tcg-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  border: 3px solid #222;
+  box-shadow: 3px 4px 0 rgba(34, 34, 34, 0.35);
+  overflow: hidden;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* If user drops a full scanned card <img> inside .tcg-face */
+.tcg-face > img.scanned-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.pokemon-front     { background: linear-gradient(135deg, #c77dff, #7b2cbf); }
+.pokemon-front-alt { background: linear-gradient(135deg, #ffe169, #f4a261); }
+.lorcana-front     { background: linear-gradient(135deg, #90e0ef, #3a0ca3); }
+.lol-front         { background: linear-gradient(135deg, #48cae4, #1d3557); }
+
+.card-frame {
+  background: #fffdf7;
+  border: 2px solid #222;
+  border-radius: 8px;
+  height: 100%;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-top-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+  border-bottom: 1.5px solid #ddd;
+  padding-bottom: 3px;
+}
+
+.card-art-placeholder {
+  flex: 1;
+  margin: 6px 0;
+  background: #f1f3f5;
+  border: 1.5px dashed #adb5bd;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+}
+
+.art-emoji {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.card-art-placeholder small {
+  font-size: 0.62rem;
+  color: #555;
+  margin-top: 4px;
+}
+
+.card-desc {
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+.card-desc p {
+  margin: 2px 0 0;
+  color: #555;
+}
+
+/* Card Backs */
+.tcg-back {
+  transform: rotateY(180deg);
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.pokemon-back {
+  background: radial-gradient(circle, #3a86ff 0%, #1d3557 100%);
+}
+.lorcana-back {
+  background: radial-gradient(circle, #7209b7 0%, #240046 100%);
+}
+.lol-back {
+  background: radial-gradient(circle, #0077b6 0%, #03045e 100%);
+}
+
+.back-emblem {
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  width: 86%;
+  height: 86%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Architects Daughter', cursive, sans-serif;
+  letter-spacing: 1px;
+}
+
+.pokeball-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e63946 48%, #222 48%, #222 54%, #fff 54%);
+  border: 2.5px solid #222;
+}
+
+.lorcana-star, .lol-crest {
+  font-size: 2rem;
+  color: #ffd166;
+}
+
+/* ---------- 8. Mailbox Letter Paper Styling ---------- */
+.letter-paper {
+  background: #fff9e6;
+  border: 2px dashed #c8a96e;
+}
+
+.saved-letter-card {
+  background: #fff;
+  border: 1.5px solid #222;
+  border-left: 5px solid #d95b59;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
 }
