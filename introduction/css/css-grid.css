@@ -1,37 +1,242 @@
-/* Bootstrap handles most of the styling.
-   This file only has the things Bootstrap can't do: the door and my colors. */
+/* Cozy hand-drawn porch styling, Day/Night mode, Card Flip Gallery, Mini Bookshelf, Vinyl Player, and Mailbox */
 
-body {
-  background-color: #d3ede9;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-  color: #222222;
+:root {
+  --wall-base: #f3ede0;
+  --wall-line: rgba(162, 149, 127, 0.22);
+  --sky-top: #bfe0f2;
+  --sky-bottom: #e8f3f9;
+  --text-main: #222222;
+  --modal-header-bg: #1f4d4a;
+  --modal-header-fg: #f2c14e;
+  --accent-amber: #f2c14e;
+  --wood-light: #e5c79e;
+  --wood-mid: #c89f6c;
+  --wood-dark: #5e4128;
 }
 
-/* ---------- The door ---------- */
+body {
+  position: relative;
+  background-color: var(--wall-base);
+  /* Horizontal clapboard siding lines blended with the door illustration */
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 46px,
+      var(--wall-line) 46px,
+      var(--wall-line) 48px
+    );
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color 0.6s ease, color 0.4s ease;
+}
+
+body.night-mode {
+  --wall-base: #1f2735;
+  --wall-line: rgba(10, 14, 22, 0.45);
+  --sky-top: #09111f;
+  --sky-bottom: #18263d;
+}
+
+/* ---------- Sky Backdrop (Day / Night) ---------- */
+
+.sky-backdrop {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 22vh;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 75%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.6s ease;
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 28%, #fffbe6 90%, transparent),
+    radial-gradient(2px 2px at 25% 55%, #ffffff 90%, transparent),
+    radial-gradient(1.5px 1.5px at 38% 20%, #fff6c9 90%, transparent),
+    radial-gradient(1.5px 1.5px at 56% 42%, #ffffff 90%, transparent),
+    radial-gradient(2px 2px at 72% 22%, #fffbe6 90%, transparent),
+    radial-gradient(1.5px 1.5px at 84% 58%, #ffffff 90%, transparent),
+    radial-gradient(1.5px 1.5px at 93% 30%, #fff6c9 90%, transparent);
+  transition: opacity 0.6s ease;
+}
+
+body.night-mode .sky-stars {
+  opacity: 0.9;
+}
+
+.sky-celestial {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe47a 30%, #f6be3b 100%);
+  box-shadow: 0 0 22px rgba(246, 190, 59, 0.65);
+  transition: all 0.6s ease;
+}
+
+body.night-mode .sky-celestial {
+  background: transparent;
+  box-shadow: inset -11px -4px 0 0 #f7ebc1, 0 0 14px rgba(247, 235, 193, 0.35);
+}
+
+/* ---------- Day / Night Toggle Button ---------- */
+
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 2px solid #2b2d30;
+  border-radius: 999px;
+  background: #f9f3e3;
+  color: #222222;
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: 2px 3px 0 #2b2d30;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+}
+
+body.night-mode .theme-toggle {
+  background: #223047;
+  color: #f7ebc1;
+  border-color: #f2c14e;
+  box-shadow: 2px 3px 0 #0b111b;
+}
+
+/* ---------- The Door Scene ---------- */
 
 .door-scene {
   position: relative;
-  /* the door image is square, so the width follows the screen size */
+  z-index: 2;
   width: min(620px, 95vw, 95vh);
 }
 
-/* multiply makes the white of JPG images disappear */
-.door-scene > img {
+.door-base {
+  position: relative;
+  width: 100%;
+}
+
+/* Opaque PNG door with zero translucency */
+.door-img {
   display: block;
   width: 100%;
-  mix-blend-mode: multiply;
+  transition: filter 0.6s ease;
 }
+
+body.night-mode .door-img {
+  filter: brightness(0.66) contrast(1.06) saturate(0.9);
+}
+
+/* Awning color shift between Day (blue) and Night (deep dusk indigo) */
+.awning-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(30% 0%, 71% 0%, 75.5% 13.5%, 25.5% 13.5%);
+  background: transparent;
+  transition: background-color 0.6s ease;
+}
+
+body.night-mode .awning-tint {
+  background: rgba(24, 18, 58, 0.55);
+}
+
+/* Warm porch light glow at night */
+.porch-glow {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 72%;
+  height: 66%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 120, 0.38) 0%,
+    rgba(242, 179, 76, 0.14) 48%,
+    transparent 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 2;
+}
+
+body.night-mode .porch-glow {
+  opacity: 1;
+}
+
+/* ---------- Porch Sconces ---------- */
+
+.sconce {
+  position: absolute;
+  width: 6.2%;
+  top: 25%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sconce-left {
+  left: 24.5%;
+}
+
+.sconce-right {
+  right: 24.5%;
+}
+
+.sconce-glass {
+  fill: #e3edf2;
+  transition: fill 0.5s ease;
+}
+
+.sconce-bulb {
+  fill: #fff9df;
+  opacity: 0.4;
+  transition: opacity 0.5s ease, fill 0.5s ease;
+}
+
+body.night-mode .sconce-glass {
+  fill: #ffd87d;
+}
+
+body.night-mode .sconce-bulb {
+  fill: #fffbe6;
+  opacity: 1;
+}
+
+body.night-mode .sconce {
+  filter: drop-shadow(0 0 12px rgba(255, 206, 98, 0.9));
+}
+
+/* ---------- Interactive Items (NO mix-blend-mode -> 100% opaque!) ---------- */
 
 .item {
   position: absolute;
+  z-index: 4;
   display: block;
   border: 0;
   padding: 0;
   background: none;
   cursor: pointer;
   font-family: inherit;
-  mix-blend-mode: multiply;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, filter 0.4s ease;
 }
 
 .item img {
@@ -40,21 +245,26 @@ body {
 }
 
 .item:hover {
-  transform: scale(1.08) rotate(-2deg);
+  transform: scale(1.07) rotate(-2deg);
 }
 
-/* label that pops up on hover */
+body.night-mode .item {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* Hover label pill */
 .item::after {
   content: attr(data-label);
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  background-color: #f2c14e;
+  background-color: var(--accent-amber);
   color: #222222;
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: clamp(10px, 2.4vw, 14px);
+  border: 1.5px solid #222222;
+  font-size: clamp(10px, 2.3vw, 13px);
   font-weight: bold;
   white-space: nowrap;
   opacity: 0;
@@ -66,17 +276,172 @@ body {
   opacity: 1;
 }
 
-/* positions are percentages of the door image: change left/top/width to move things */
-.nameplate { left: 36.6%; top: 24.7%; width: 31%; }
-.books     { left: 0;     top: 62%;   width: 40%; }
-.binder    { left: 60%;   top: 63%;   width: 37%; }
-.laptop    { left: 33.6%; top: 68.4%; width: 36%; }
+/* Item positions on the door scene */
+/* Nameplate placed beside the doorknob, matching the right reference picture */
+.nameplate      { left: 39.5%; top: 47.5%; width: 25%; }
+.books          { left: 0;     top: 63%;   width: 37%; }
+.binder         { left: 62%;   top: 63%;   width: 36%; }
+.laptop         { left: 33.6%; top: 68.4%; width: 35%; }
+.mini-shelf-btn { left: 4%;    top: 34%;   width: 18%; }
+.mailbox-btn    { right: 4%;   top: 41%;   width: 18%; }
 
-/* ---------- Bootstrap modal colors ---------- */
+/* ---------- Cozy Hand-Drawn Vinyl Record Player ---------- */
+
+.vinyl-player {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #f8f0dc;
+  border: 2.5px solid #2b2d30;
+  border-radius: 14px;
+  box-shadow: 3px 4px 0 #2b2d30;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+body.night-mode .vinyl-player {
+  background: #232d3f;
+  color: #f4ebd0;
+  border-color: #f2c14e;
+  box-shadow: 3px 4px 0 #0a0f18;
+}
+
+.turntable {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  background: #c89f6c;
+  border: 2px solid #2b2d30;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-disc {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #383838 0%, #1c1c1e 65%, #111113 100%);
+  border: 1.5px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: vinyl-spin 3.2s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-player.is-playing .vinyl-disc {
+  animation-play-state: running;
+}
+
+.vinyl-grooves {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.vinyl-label {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #189a87;
+  border: 1.5px solid #f2c14e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fffbe6;
+  font-size: 6px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.vinyl-label small {
+  font-size: 4.5px;
+  color: #f2c14e;
+}
+
+.vinyl-spindle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f5f0e1;
+}
+
+.tonearm {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  width: 4px;
+  height: 28px;
+  background: #d9dee2;
+  border: 1px solid #2b2d30;
+  border-radius: 2px;
+  transform-origin: top center;
+  transform: rotate(-18deg);
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.vinyl-player.is-playing .tonearm {
+  transform: rotate(16deg);
+}
+
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.track-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.player-btn {
+  border: 1.5px solid #2b2d30;
+  border-radius: 6px;
+  background: #f2c14e;
+  color: #222222;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.player-btn:hover {
+  background: #ffd166;
+}
+
+/* ---------- Bootstrap Modal Colors ---------- */
 
 .modal-header {
-  background-color: #1f4d4a;
-  color: #f2c14e;
+  background-color: var(--modal-header-bg);
+  color: var(--modal-header-fg);
 }
 
 .section-title {
@@ -84,7 +449,7 @@ body {
   font-size: 1.2rem;
 }
 
-/* ---------- Modal content ---------- */
+/* ---------- Modal Content ---------- */
 
 .profile-pic {
   width: 90px;
@@ -102,4 +467,197 @@ body {
 .gallery-img:hover {
   transform: scale(1.05);
   filter: brightness(1.1);
+}
+
+/* ---------- 3D CSS Card Flip Gallery ---------- */
+
+.card-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.flip-card {
+  perspective: 1000px;
+  height: 245px;
+  cursor: pointer;
+  outline: none;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  border: 2.5px solid #2b2d30;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.16);
+}
+
+.flip-card-front {
+  background: #fdf9ee;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1.5px solid #2b2d30;
+}
+
+.flip-card-art-placeholder {
+  height: 145px;
+  border-radius: 8px;
+  border: 1.5px dashed #555;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.theme-pokemon { background: linear-gradient(135deg, #ffe794, #f6be3b); color: #2a240e; }
+.theme-lorcana { background: linear-gradient(135deg, #d7ccf8, #8e74d4); color: #1d1438; }
+.theme-lol     { background: linear-gradient(135deg, #bfe9e4, #2b8a82); color: #0e2c29; }
+
+.flip-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: #1f4d4a;
+  color: #f9f3e3;
+  text-align: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flip-card-back .back-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f2c14e;
+  color: #222222;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ---------- Mini Wooden Bookshelf Modal ---------- */
+
+.mini-bookshelf-case {
+  background: #d8b589;
+  border: 3px solid var(--wood-dark);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: inset 0 0 18px rgba(94, 65, 40, 0.28);
+}
+
+.shelf-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 6px;
+  border-bottom: 8px solid #ecd2ad;
+  box-shadow: 0 3px 0 var(--wood-dark);
+  margin-bottom: 10px;
+}
+
+.shelf-row:last-child {
+  margin-bottom: 0;
+}
+
+.shelf-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3b2614;
+  min-width: 105px;
+  align-self: center;
+}
+
+.shelf-items {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shelf-book {
+  padding: 8px 10px;
+  min-height: 54px;
+  border-radius: 4px 6px 2px 2px;
+  border: 2px solid #2b2d30;
+  color: #fffdf8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.shelf-book:hover,
+.shelf-book:focus {
+  transform: translateY(-5px);
+  outline: none;
+}
+
+.book-coral  { background: #c75b4c; }
+.book-teal   { background: #267873; }
+.book-indigo { background: #3f4b7a; }
+.book-amber  { background: #c5882b; }
+.book-sage   { background: #5a7d65; }
+.book-plum   { background: #6b4c6e; }
+
+.shelf-trinket {
+  font-size: 1.55rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.shelf-note-preview {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f9f3e3;
+  border: 1.5px dashed #8b6548;
+  font-size: 0.9rem;
+  color: #3b2614;
+}
+
+@media (max-width: 640px) {
+  .vinyl-player {
+    left: 10px;
+    bottom: 10px;
+    padding: 8px 10px;
+  }
+  .track-title {
+    max-width: 110px;
+  }
 }
