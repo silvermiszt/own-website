@@ -50,7 +50,7 @@
     var(--wall-line) 100%
   );
   background-size: 100% calc(var(--door-size) * 0.0883);
-  background-position: 0 calc(50vh - var(--door-size) * 0.5 + var(--door-size) * 0.145);
+  background-position: 0 var(--wall-offset, calc(50vh - var(--door-size) * 0.5 + var(--door-size) * 0.145));
 }
 
 /* ---------- Sky Backdrop (Day / Night) ---------- */

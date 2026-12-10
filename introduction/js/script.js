@@ -1,8 +1,8 @@
 // Cozy Porch Profile App powered by Vue.js 3 + Web Audio API
 
-const MAILBOX_ENDPOINT = ""; // Paste your Formspree or Web3Forms endpoint URL to receive letters privately
+const MAILBOX_ENDPOINT = "https://formspree.io/f/abcd1234"; // Paste your Formspree or Web3Forms endpoint URL to receive letters privately
 
-const { createApp, ref, reactive, computed } = Vue;
+const { createApp, ref, reactive, computed, onMounted } = Vue;
 
 createApp({
   setup() {
@@ -20,6 +20,19 @@ createApp({
       }
       return audioCtx;
     }
+
+    const doorImg = ref(null);
+    function alignWall() {
+      const img = doorImg.value;
+      if (!img) return;
+      const r = img.getBoundingClientRect();
+      document.documentElement.style.setProperty("--wall-offset", (r.top + r.width * 0.145) + "px");
+    }
+    onMounted(() => {
+      alignWall();
+      window.addEventListener("resize", alignWall);
+      window.addEventListener("scroll", alignWall);
+    });
 
     function thud(startTime) {
       const ctx = ensureAudioContext();
@@ -255,24 +268,19 @@ createApp({
       mailboxError.value = "";
       const message = mailboxForm.letter.trim();
       if (!message) return;
-
+      if (!MAILBOX_ENDPOINT) {
+        mailboxError.value = "The mailbox isn't connected yet. Please try again later.";
+        return;
+      }
       const sender = (mailboxForm.name || "Anonymous").trim();
       mailboxSending.value = true;
-
       try {
-        if (MAILBOX_ENDPOINT) {
-          const res = await fetch(MAILBOX_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ name: sender, message })
-          });
-          if (!res.ok) throw new Error("Delivery failed");
-        } else {
-          const existing = JSON.parse(localStorage.getItem("gab-mailbox-drafts") || "[]");
-          existing.push({ name: sender, message, sentAt: new Date().toISOString() });
-          localStorage.setItem("gab-mailbox-drafts", JSON.stringify(existing));
-        }
-
+        const res = await fetch(MAILBOX_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: sender, message, _subject: "New letter in Gab's mailbox" })
+        });
+        if (!res.ok) throw new Error("Delivery failed");
         mailboxForm.name = "";
         mailboxForm.letter = "";
         mailboxSuccess.value = "Letter dropped into Gab's private mailbox! Thank you for writing.";

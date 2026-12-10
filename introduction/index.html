@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="css/css-grid.css?version=2.0">
 </head>
 <body>
-  <div id="app" :class="['porch-wrapper', isNight ? 'night-mode' : 'day-mode']">
+ <div id="app" v-cloak>
+  <div :class="['porch-wrapper', isNight ? 'night-mode' : 'day-mode']">
     <!-- Full-viewport aligned siding wall -->
     <div class="wall-siding" aria-hidden="true"></div>
 
@@ -37,7 +38,9 @@
     <!-- THE DOOR SCENE -->
     <main class="door-scene">
       <div class="door-base">
-        <img src="images/door.png" alt="A teal door with items around it" class="door-img">
+        <img ref="doorImg" @load="alignWall" src="images/door-clean.png"
+     onerror="this.onerror=null;this.src='images/door.png'"
+     alt="A teal door with items around it" class="door-img">
         <div class="awning-tint" aria-hidden="true"></div>
         <div class="porch-glow" aria-hidden="true"></div>
       </div>
