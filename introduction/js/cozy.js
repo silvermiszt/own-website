@@ -1,5 +1,5 @@
 // Replace placeholders here when your scans, music and Formspree form are ready.
-const config={formEndpoint:"",track:{title:"",src:""},cards:[{name:"Pokémon",front:"",back:""},{name:"Lorcana",front:"",back:""},{name:"League of Legends",front:"",back:""}]};
+const config={formEndpoint:"https://formspree.io/f/xaejqzvg",track:{title:"",src:""},cards:[{name:"Pokémon",front:"",back:""},{name:"Lorcana",front:"",back:""},{name:"League of Legends",front:"",back:""}]};
 const theme=document.getElementById("theme");
 function setTheme(night){document.body.classList.toggle("night",night);theme.setAttribute("aria-pressed",String(night));theme.textContent=night?"☀ Day mode":"☾ Night mode";try{localStorage.setItem("gab-theme",night?"night":"day")}catch{}}
 let saved;try{saved=localStorage.getItem("gab-theme")}catch{}setTheme(saved==="night");theme.addEventListener("click",()=>setTheme(!document.body.classList.contains("night")));
