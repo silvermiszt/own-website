@@ -4,59 +4,166 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Gabrielle Angela Veridiano">
-  <title>Gab's Personal Profile</title>
+  <title>Gab's Cozy Doorway</title>
 
-  <!-- Bootstrap CSS (loads first, so my own CSS can change it) -->
+  <!-- Google Fonts for cozy hand-drawn feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
   <link href="css/bootstrap.min.css" rel="stylesheet">
-  <!-- My own CSS -->
-  <link rel="stylesheet" href="css/css-grid.css?version=0.6">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/css-grid.css?version=1.0">
 </head>
-<body class="d-flex align-items-center justify-content-center min-vh-100">
+<body class="day-mode d-flex flex-column align-items-center justify-content-center min-vh-100">
 
-  <!-- THE DOOR: only thing you see on the page -->
-  <!-- data-bs-toggle + data-bs-target = Bootstrap opens the modal with that id -->
-  <main class="door-scene">
-    <img src="images/door.jpg" alt="A teal door with items around it">
+  <!-- Sky Backdrop + Weather/Stars Layer -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-celestial sun-moon"></div>
+    <div class="sky-stars"></div>
+    <div class="sky-clouds">
+      <span class="cloud c1"></span>
+      <span class="cloud c2"></span>
+      <span class="cloud c3"></span>
+    </div>
+  </div>
 
-    <button type="button" class="item nameplate" data-bs-toggle="modal" data-bs-target="#about" data-label="About me">
-      <img src="images/nameplate.jpg" alt="Gab nameplate - About me">
+  <!-- Top Controls: Day/Night Toggle & Vinyl Music Player -->
+  <header class="top-controls" aria-label="Ambiance controls">
+    <!-- Day / Night Toggle -->
+    <button type="button" id="themeToggle" class="cozy-pill-btn" aria-pressed="false" title="Switch Day / Night Mode">
+      <span class="toggle-icon" id="themeIcon">☀️</span>
+      <span class="toggle-label" id="themeLabel">Daytime</span>
     </button>
-    <button type="button" class="item books" data-bs-toggle="modal" data-bs-target="#favorites" data-label="Favorites">
-      <img src="images/books.jpg" alt="Stack of books - Favorites">
-    </button>
-    <button type="button" class="item binder" data-bs-toggle="modal" data-bs-target="#cards" data-label="Card collection">
-      <img src="images/binder.jpg" alt="Card binder - Card collection">
-    </button>
-    <button type="button" class="item laptop" data-bs-toggle="modal" data-bs-target="#lessons" data-label="Lessons">
-      <img src="images/laptop.jpg" alt="Laptop - Lessons and notes">
-    </button>
+
+    <!-- Hand-Drawn Vinyl Record Player -->
+    <div class="vinyl-widget" title="Click vinyl or play button to spin cozy lo-fi melody">
+      <button type="button" id="vinylBtn" class="vinyl-disc-btn" aria-label="Toggle vinyl music player" aria-pressed="false">
+        <div class="vinyl-record" id="vinylRecord">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label">
+            <span>GAB</span>
+          </div>
+          <div class="vinyl-spindle"></div>
+        </div>
+        <div class="tonearm" id="tonearm"></div>
+      </button>
+      <div class="vinyl-info">
+        <span class="vinyl-status" id="vinylStatus">Spinning: Off</span>
+        <span class="vinyl-track" id="vinylTrack">Porch Breeze Lo-Fi</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Seamless Clapboard Wall & Doorway Stage -->
+  <main class="wall-stage">
+    <div class="door-scene">
+
+      <!-- Porch Light Fixture & Warm Night Cone (positioned above door/wall) -->
+      <div class="porch-lamp-wrap" aria-hidden="true">
+        <div class="porch-lamp">
+          <svg viewBox="0 0 64 78" width="44" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Wall bracket -->
+            <path d="M8 22 H28 L34 14" stroke="#222" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="4" y="14" width="6" height="18" rx="2" fill="#3a3f47" stroke="#222" stroke-width="2.5"/>
+            <!-- Lantern cap -->
+            <path d="M22 24 L34 15 L46 24 Z" fill="#2c3e50" stroke="#222" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Lantern glass -->
+            <path d="M24 24 L27 48 H41 L44 24 Z" class="lamp-glass" fill="#f7e9a0" stroke="#222" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Lantern base -->
+            <path d="M26 48 H42 L38 54 H30 Z" fill="#2c3e50" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="porch-glow-cone"></div>
+      </div>
+
+      <!-- Hand-drawn Door Illustration (PNG with transparent background so wall siding blends cleanly) -->
+      <img src="images/door.png" alt="A cozy teal door with blue awning and clapboard siding" class="door-base">
+
+      <!-- Night-mode Awning Color Shift Overlay -->
+      <img src="images/awning-night.png" alt="" aria-hidden="true" class="awning-night-overlay">
+
+      <!-- NAMEPLATE: Positioned on the middle rail of the door (matching reference pic 4!) -->
+      <button type="button" class="item nameplate" data-bs-toggle="modal" data-bs-target="#about" data-label="About me">
+        <img src="images/nameplate.png" alt="Gab nameplate - About me">
+      </button>
+
+      <!-- BOOKS: Opaque PNG (no translucency!), opens Favorites & Mini Bookshelf -->
+      <button type="button" class="item books" data-bs-toggle="modal" data-bs-target="#favorites" data-label="Favorites & Shelf">
+        <img src="images/books.png" alt="Stack of books - Favorites & Mini Bookshelf">
+      </button>
+
+      <!-- CARD BINDER: Opaque PNG (no translucency!), opens 3D Flip Card Gallery -->
+      <button type="button" class="item binder" data-bs-toggle="modal" data-bs-target="#cards" data-label="Card Collection">
+        <img src="images/binder.png" alt="Card binder - Card collection">
+      </button>
+
+      <!-- LAPTOP: Opaque PNG (no translucency!), opens Lessons & Notes -->
+      <button type="button" class="item laptop" data-bs-toggle="modal" data-bs-target="#lessons" data-label="Lessons & Notes">
+        <img src="images/laptop.png" alt="Laptop - Lessons and notes">
+      </button>
+
+      <!-- HAND-DRAWN MAILBOX BESIDE THE DOOR (Left side, matching cozy sketch style) -->
+      <button type="button" class="item mailbox" data-bs-toggle="modal" data-bs-target="#mailboxModal" data-label="Leave a Letter">
+        <svg viewBox="0 0 130 165" class="mailbox-svg" xmlns="http://www.w3.org/2000/svg">
+          <!-- Wooden post -->
+          <rect x="54" y="72" width="16" height="84" rx="2" fill="#b8895a" stroke="#1e1e1e" stroke-width="3.5"/>
+          <path d="M58 76 V152 M65 80 V148" stroke="#8c6239" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Crossbar -->
+          <rect x="34" y="70" width="56" height="10" rx="2" fill="#a47548" stroke="#1e1e1e" stroke-width="3.2"/>
+          <!-- Mailbox body (cozy coral-red watercolor tone) -->
+          <path d="M24 38 C24 22, 42 18, 62 18 H94 C106 18, 112 26, 112 38 V68 H24 Z" fill="#d95b59" stroke="#1e1e1e" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Subtle watercolor shading on mailbox -->
+          <path d="M27 54 H109 V66 H27 Z" fill="#be4644" opacity="0.55"/>
+          <!-- Front arched door / opening -->
+          <path d="M24 38 C24 22, 42 18, 52 18 C62 18, 66 26, 66 38 V68 H24 Z" fill="#e67370" stroke="#1e1e1e" stroke-width="3.5"/>
+          <!-- Envelope peeking out -->
+          <g class="mailbox-letter-peek">
+            <rect x="14" y="42" width="28" height="18" rx="2" transform="rotate(-10 14 42)" fill="#fff8e7" stroke="#1e1e1e" stroke-width="2.5"/>
+            <path d="M15 43 L28 51 L41 38" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <!-- Little yellow signal flag -->
+          <path d="M84 44 V14 H100 V24 H84" fill="#f2c14e" stroke="#1e1e1e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="84" cy="44" r="4.5" fill="#f2c14e" stroke="#1e1e1e" stroke-width="2.5"/>
+          <!-- Ground tuft -->
+          <path d="M40 156 H84" stroke="#1e1e1e" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="mailbox-badge" id="mailboxCountBadge" hidden>0</span>
+      </button>
+
+    </div>
   </main>
 
-  <!-- MODAL 1: About me (nameplate) -->
+  <!-- =========================================================
+       MODAL 1: ABOUT ME (Nameplate on Door)
+       ========================================================= -->
   <div class="modal fade" id="about" tabindex="-1" aria-labelledby="aboutTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content">
+      <div class="modal-content cozy-modal">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="aboutTitle">About Me</h2>
+          <h2 class="modal-title fs-5" id="aboutTitle">✨ About Me</h2>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <div class="d-flex align-items-center gap-3 mb-4">
-            <img src="images/hanni.jpg" alt="Gabrielle Angela Veridiano" class="profile-pic rounded-circle border border-3 border-warning">
+            <div class="avatar-fallback rounded-circle border border-3 border-warning d-flex align-items-center justify-content-center">
+              <span>GAB</span>
+            </div>
             <div>
               <h3 class="h5 mb-1">Gabrielle Angela Veridiano</h3>
-              <p class="mb-0 text-warning-emphasis">Hi!~ You can call me Gab :]</p>
+              <p class="mb-0 text-warning-emphasis fw-semibold">Hi!~ You can call me Gab :]</p>
             </div>
           </div>
 
-          <h4 class="section-title">Education / Achievements</h4>
+          <h4 class="section-title">Education &amp; Achievements</h4>
           <div class="table-responsive">
             <table class="table table-bordered table-hover align-middle mb-0">
               <thead class="table-info">
                 <tr>
                   <th>Level</th>
                   <th>School</th>
-                  <th>Course/Strand</th>
+                  <th>Course / Strand</th>
                 </tr>
               </thead>
               <tbody>
@@ -78,66 +185,273 @@
     </div>
   </div>
 
-  <!-- MODAL 2: Favorites (books) -->
+  <!-- =========================================================
+       MODAL 2: FAVORITES & MINI BOOKSHELF ("Now" / Currently)
+       ========================================================= -->
   <div class="modal fade" id="favorites" tabindex="-1" aria-labelledby="favoritesTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content">
+      <div class="modal-content cozy-modal">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="favoritesTitle">Favorites &amp; Interests</h2>
+          <h2 class="modal-title fs-5" id="favoritesTitle">📚 Favorites &amp; Cozy Mini Bookshelf</h2>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <ul class="list-group mb-4">
-            <li class="list-group-item">Watch movies/series/youtube</li>
-            <li class="list-group-item">Play video games</li>
-            <li class="list-group-item">Read (fiction and non-fiction)</li>
-            <li class="list-group-item">Geek about the fandoms I'm in</li>
+
+          <!-- Miniature Scalloped Wooden Bookshelf (Inspired by Pic 3) -->
+          <div class="mini-bookshelf-wrapper mb-4">
+            <div class="bookshelf-scallops" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="bookshelf-frame">
+
+              <!-- Shelf 1: Currently Watching -->
+              <div class="shelf-row">
+                <div class="shelf-tag">🎬 Currently Watching</div>
+                <div class="shelf-items">
+                  <div class="book-spine" style="--spine-color:#264653; --spine-h:74px;" tabindex="0">
+                    <span class="spine-title">Tron</span>
+                    <div class="shelf-tooltip"><strong>Tron: Legacy / Ares</strong><br>Rewatching for the neon cyber vibes</div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#3a6ea5; --spine-h:80px;" tabindex="0">
+                    <span class="spine-title">Mandalorian</span>
+                    <div class="shelf-tooltip"><strong>The Mandalorian</strong><br>Space western comfort watch</div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#d62828; --spine-h:68px;" tabindex="0">
+                    <span class="spine-title">F1 GP</span>
+                    <div class="shelf-tooltip"><strong>Formula 1 Season</strong><br>Race weekends &amp; telemetry highlights</div>
+                  </div>
+                  <!-- Tiny cozy candles trinket (matching Pic 3 top right!) -->
+                  <div class="shelf-trinket candles-trinket" title="Cozy desk candles">
+                    <span class="candle c-tall"></span>
+                    <span class="candle c-mid"></span>
+                    <span class="candle c-short"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shelf 2: Currently Reading -->
+              <div class="shelf-row">
+                <div class="shelf-tag">📖 Currently Reading</div>
+                <div class="shelf-items">
+                  <!-- Mini vintage clock trinket (matching Pic 3!) -->
+                  <div class="shelf-trinket clock-trinket" title="Vintage shelf clock">
+                    <div class="mini-clock"><span>12</span></div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#b56576; --spine-h:78px;" tabindex="0">
+                    <span class="spine-title">Project Hail Mary</span>
+                    <div class="shelf-tooltip"><strong>Project Hail Mary</strong><br>Andy Weir &bull; Sci-fi favorite</div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#588157; --spine-h:72px;" tabindex="0">
+                    <span class="spine-title">Narnia</span>
+                    <div class="shelf-tooltip"><strong>The Chronicles of Narnia</strong><br>Classic fantasy comfort reread</div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#6d597a; --spine-h:76px;" tabindex="0">
+                    <span class="spine-title">Alice</span>
+                    <div class="shelf-tooltip"><strong>Alice in Wonderland</strong><br>Whimsical classic</div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#1d3557; --spine-h:82px;" tabindex="0">
+                    <span class="spine-title">Harry Potter</span>
+                    <div class="shelf-tooltip"><strong>Harry Potter Series</strong><br>Ravenclaw house pride</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shelf 3: Currently Playing & Listening -->
+              <div class="shelf-row">
+                <div class="shelf-tag">🎮 Playing &amp; Spinning</div>
+                <div class="shelf-items">
+                  <div class="book-spine" style="--spine-color:#4a7c59; --spine-h:75px;" tabindex="0">
+                    <span class="spine-title">Minecraft</span>
+                    <div class="shelf-tooltip"><strong>Minecraft Bedrock</strong><br>Exploring custom worlds &amp; mods</div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#3d5a80; --spine-h:70px;" tabindex="0">
+                    <span class="spine-title">League</span>
+                    <div class="shelf-tooltip"><strong>League of Legends</strong><br>Collecting cards &amp; lore</div>
+                  </div>
+                  <!-- Tiny potted cactus trinket (matching Pic 3 middle shelf!) -->
+                  <div class="shelf-trinket cactus-trinket" title="Tiny shelf cactus">
+                    <div class="mini-cactus"></div>
+                    <div class="mini-pot"></div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#e07a5f; --spine-h:77px;" tabindex="0">
+                    <span class="spine-title">BOYNEXTDOOR</span>
+                    <div class="shelf-tooltip"><strong>BOYNEXTDOOR</strong><br>On repeat while coding</div>
+                  </div>
+                  <div class="book-spine" style="--spine-color:#8d6e63; --spine-h:69px;" tabindex="0">
+                    <span class="spine-title">Olivia R.</span>
+                    <div class="shelf-tooltip"><strong>Olivia Rodrigo</strong><br>GUTS / SOUR playlist</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <p class="text-center small text-muted mt-2 mb-0">Hover or tap any book spine on the shelf to peek at what I'm into right now!</p>
+          </div>
+
+          <h4 class="section-title">Interests &amp; Fandoms</h4>
+          <ul class="list-group mb-3">
+            <li class="list-group-item">🎬 Watch movies, series &amp; YouTube (Tron, Narnia, Project Hail Mary, The Mandalorian, Formula 1)</li>
+            <li class="list-group-item">🎮 Play video games &amp; collect TCG cards (Minecraft, Pokémon, Lorcana, League of Legends)</li>
+            <li class="list-group-item">📖 Read fiction &amp; non-fiction</li>
+            <li class="list-group-item">✨ Geek about my favorite fandoms &amp; music (BOYNEXTDOOR, Olivia Rodrigo, The Beatles)</li>
           </ul>
-
-          <h4 class="section-title">Picture Gallery</h4>
-          <div class="row row-cols-2 row-cols-md-4 g-2">
-            <div class="col"><img src="images/jason.jpg" alt="Jason Todd" class="gallery-img rounded"></div>
-            <div class="col"><img src="images/claire.jpg" alt="Claire Redfield" class="gallery-img rounded"></div>
-            <div class="col"><img src="images/george.jpg" alt="George Harrison" class="gallery-img rounded"></div>
-            <div class="col"><img src="images/olivia.jpg" alt="Olivia Rodrigo" class="gallery-img rounded"></div>
-          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: Card collection (binder) -->
+  <!-- =========================================================
+       MODAL 3: 3D CARD FLIP GALLERY (Binder)
+       ========================================================= -->
   <div class="modal fade" id="cards" tabindex="-1" aria-labelledby="cardsTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content cozy-modal">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="cardsTitle">Card Collection</h2>
+          <h2 class="modal-title fs-5" id="cardsTitle">🃏 Card Flip Gallery</h2>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <div class="d-flex flex-wrap gap-2">
-            <span class="badge text-bg-warning fs-6">Pokemon</span>
-            <span class="badge text-bg-warning fs-6">Lorcana</span>
-            <span class="badge text-bg-warning fs-6">League of Legends</span>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter cards by game">
+              <button type="button" class="btn btn-sm btn-warning fw-bold filter-btn active" data-filter="all">All Cards</button>
+              <button type="button" class="btn btn-sm btn-outline-dark filter-btn" data-filter="pokemon">Pokémon</button>
+              <button type="button" class="btn btn-sm btn-outline-dark filter-btn" data-filter="lorcana">Disney Lorcana</button>
+              <button type="button" class="btn btn-sm btn-outline-dark filter-btn" data-filter="lol">League of Legends</button>
+            </div>
+            <span class="small text-muted">Click or tap any card to flip front/back!</span>
           </div>
-          <!-- Add photos of your cards here later -->
+
+          <!-- 3D Flip Card Grid (Ready for your scanned images!) -->
+          <div class="card-flip-grid" id="cardFlipGrid">
+
+            <!-- Card 1: Pokémon -->
+            <div class="tcg-card-slot" data-category="pokemon">
+              <div class="tcg-card" tabindex="0" role="button" aria-label="Flip Gengar Pokémon card">
+                <div class="tcg-face tcg-front pokemon-front">
+                  <div class="card-foil-sheen"></div>
+                  <div class="card-frame">
+                    <div class="card-top-bar"><span>Gengar</span><span>HP 130</span></div>
+                    <div class="card-art-placeholder">
+                      <span class="art-emoji">👻</span>
+                      <small>Replace with<br><code>images/cards/pokemon-1-front.jpg</code></small>
+                    </div>
+                    <div class="card-desc">
+                      <strong>Shadow Sneak</strong>
+                      <p>Scanned card front placeholder &bull; Pokémon TCG</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tcg-face tcg-back pokemon-back">
+                  <div class="back-emblem">
+                    <div class="pokeball-icon"></div>
+                    <span>POKÉMON</span>
+                    <small>Scanned Back Slot</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Disney Lorcana -->
+            <div class="tcg-card-slot" data-category="lorcana">
+              <div class="tcg-card" tabindex="0" role="button" aria-label="Flip Lorcana card">
+                <div class="tcg-face tcg-front lorcana-front">
+                  <div class="card-foil-sheen"></div>
+                  <div class="card-frame">
+                    <div class="card-top-bar"><span>4 ⬡</span><span>Amethyst</span></div>
+                    <div class="card-art-placeholder">
+                      <span class="art-emoji">✨</span>
+                      <small>Replace with<br><code>images/cards/lorcana-1-front.jpg</code></small>
+                    </div>
+                    <div class="card-desc">
+                      <strong>Illumineer's Lore</strong>
+                      <p>Scanned card front placeholder &bull; Disney Lorcana</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tcg-face tcg-back lorcana-back">
+                  <div class="back-emblem">
+                    <span class="lorcana-star">✦</span>
+                    <span>LORCANA</span>
+                    <small>Scanned Back Slot</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: League of Legends -->
+            <div class="tcg-card-slot" data-category="lol">
+              <div class="tcg-card" tabindex="0" role="button" aria-label="Flip League of Legends card">
+                <div class="tcg-face tcg-front lol-front">
+                  <div class="card-foil-sheen"></div>
+                  <div class="card-frame">
+                    <div class="card-top-bar"><span>Champion</span><span>Runeterra</span></div>
+                    <div class="card-art-placeholder">
+                      <span class="art-emoji">⚔️</span>
+                      <small>Replace with<br><code>images/cards/lol-1-front.jpg</code></small>
+                    </div>
+                    <div class="card-desc">
+                      <strong>Hextech Foil</strong>
+                      <p>Scanned card front placeholder &bull; League of Legends</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tcg-face tcg-back lol-back">
+                  <div class="back-emblem">
+                    <span class="lol-crest">❖</span>
+                    <span>LEAGUE</span>
+                    <small>Scanned Back Slot</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Pokémon #2 -->
+            <div class="tcg-card-slot" data-category="pokemon">
+              <div class="tcg-card" tabindex="0" role="button" aria-label="Flip Pikachu Pokémon card">
+                <div class="tcg-face tcg-front pokemon-front-alt">
+                  <div class="card-foil-sheen"></div>
+                  <div class="card-frame">
+                    <div class="card-top-bar"><span>Pikachu</span><span>HP 70</span></div>
+                    <div class="card-art-placeholder">
+                      <span class="art-emoji">⚡</span>
+                      <small>Replace with<br><code>images/cards/pokemon-2-front.jpg</code></small>
+                    </div>
+                    <div class="card-desc">
+                      <strong>Spark</strong>
+                      <p>Scanned card front placeholder &bull; Pokémon TCG</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tcg-face tcg-back pokemon-back">
+                  <div class="back-emblem">
+                    <div class="pokeball-icon"></div>
+                    <span>POKÉMON</span>
+                    <small>Scanned Back Slot</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 4: Lessons and notes (laptop) -->
+  <!-- =========================================================
+       MODAL 4: LESSONS & NOTES (Laptop)
+       ========================================================= -->
   <div class="modal fade" id="lessons" tabindex="-1" aria-labelledby="lessonsTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
+      <div class="modal-content cozy-modal">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="lessonsTitle">Lessons &amp; Notes</h2>
+          <h2 class="modal-title fs-5" id="lessonsTitle">💻 Lessons &amp; Notes</h2>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <h4 class="section-title">IT Experience</h4>
           <ul class="list-group mb-4">
-            <li class="list-group-item">Currently learning HTML, CSS, and GitHub</li>
+            <li class="list-group-item">Currently building my cozy interactive doorway with HTML, CSS, JavaScript, and GitHub!</li>
           </ul>
 
           <h4 class="section-title">Learning Resources</h4>
@@ -150,9 +464,69 @@
     </div>
   </div>
 
-  <!-- Bootstrap JavaScript (makes the modals open and close) -->
+  <!-- =========================================================
+       MODAL 5: PRIVATE MAILBOX BESIDE THE DOOR
+       ========================================================= -->
+  <div class="modal fade" id="mailboxModal" tabindex="-1" aria-labelledby="mailboxTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content cozy-modal">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="mailboxTitle">📮 Gab's Porch Mailbox</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small mb-3">Drop a private note, feedback, or anything you'd like to say into the mailbox! Only Gab can unlock and read the inbox.</p>
+
+          <!-- Visitor Letter Form -->
+          <form id="letterForm" class="letter-paper p-3 rounded-3 mb-3">
+            <div class="mb-2">
+              <label for="senderName" class="form-label fw-bold small mb-1">Your Name <span class="text-muted fw-normal">(optional)</span></label>
+              <input type="text" class="form-control form-control-sm" id="senderName" placeholder="Anonymous friend...">
+            </div>
+            <div class="mb-3">
+              <label for="letterMessage" class="form-label fw-bold small mb-1">Your Letter <span class="text-danger">*</span></label>
+              <textarea class="form-control form-control-sm" id="letterMessage" rows="4" required placeholder="Write a note, song rec, or feedback for Gab..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-warning btn-sm fw-bold w-100">✉️ Slip Letter Into Mailbox</button>
+          </form>
+
+          <div id="letterSentAlert" class="alert alert-success py-2 small d-none" role="alert">
+            💌 Dropped safely into Gab's private mailbox!
+          </div>
+
+          <!-- Owner-Only Private Inbox Toggle -->
+          <div class="border-top pt-3 mt-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small text-muted">🔒 Private Owner Inbox (Gab only)</span>
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="toggleOwnerPanelBtn">Unlock Inbox</button>
+            </div>
+
+            <!-- Passcode Gate + Private Letters View -->
+            <div id="ownerInboxSection" class="d-none mt-3">
+              <div id="ownerLockForm" class="input-group input-group-sm mb-2">
+                <input type="password" id="ownerPasscode" class="form-control" placeholder="Enter Gab's mailbox key (default: gab251)">
+                <button class="btn btn-dark" type="button" id="unlockInboxBtn">Open</button>
+              </div>
+              <div id="ownerLockError" class="text-danger small d-none mb-2">Incorrect key! Try again.</div>
+
+              <div id="privateLettersList" class="d-none">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong class="small">Received Letters</strong>
+                  <button type="button" class="btn btn-link btn-sm text-danger p-0" id="clearLettersBtn">Clear local copies</button>
+                </div>
+                <div id="lettersContainer" class="vstack gap-2"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JavaScript -->
   <script src="js/bootstrap.bundle.min.js"></script>
-  <!-- My own JavaScript (must come after Bootstrap) -->
+  <!-- Custom JavaScript -->
   <script src="js/script.js"></script>
 </body>
 </html>
