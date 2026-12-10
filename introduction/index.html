@@ -6,369 +6,506 @@
   <meta name="author" content="Gabrielle Angela Veridiano">
   <title>Gab's Personal Profile</title>
 
-  <!-- Bootstrap CSS (loads first, so my own CSS can change it) -->
+  <!-- Bare Bootstrap 5 CSS (grid, modal, utilities) -->
   <link href="css/bootstrap.min.css" rel="stylesheet">
-  <!-- My own CSS -->
-  <link rel="stylesheet" href="css/css-grid.css?version=1.0">
+  <!-- Custom Flexbox/Grid & Cozy Hand-Drawn CSS -->
+  <link rel="stylesheet" href="css/css-grid.css?version=2.0">
 </head>
-<body class="d-flex align-items-center justify-content-center min-vh-100 day-mode">
+<body>
+  <div id="app" :class="['porch-wrapper', isNight ? 'night-mode' : 'day-mode']">
+    <!-- Full-viewport aligned siding wall -->
+    <div class="wall-siding" aria-hidden="true"></div>
 
-  <!-- Sky backdrop that transitions between Day and Night -->
-  <div class="sky-backdrop" aria-hidden="true">
-    <div class="sky-stars"></div>
-    <div class="sky-celestial"></div>
-  </div>
+    <!-- Sky backdrop (Day sun / Night stars & crescent moon) -->
+    <div class="sky-backdrop" aria-hidden="true">
+      <div class="sky-stars"></div>
+      <div class="sky-celestial"></div>
+    </div>
 
-  <!-- Day / Night mode toggle -->
-  <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle day and night mode" aria-pressed="false">
-    <span class="theme-icon" aria-hidden="true">☀️</span>
-    <span class="theme-text">Day</span>
-  </button>
+    <!-- Day / Night mode toggle -->
+    <button
+      type="button"
+      class="theme-toggle"
+      @click="toggleTheme"
+      :aria-pressed="String(isNight)"
+      aria-label="Toggle day and night mode"
+    >
+      <span aria-hidden="true">{{ isNight ? '🌙' : '☀️' }}</span>
+      <span>{{ isNight ? 'Night' : 'Day' }}</span>
+    </button>
 
-  <!-- Cozy hand-drawn Vinyl Record Player -->
-  <aside class="vinyl-player" aria-label="Cozy music player">
-    <div class="turntable">
-      <div class="vinyl-disc" id="vinylDisc" role="button" tabindex="0" aria-label="Play or pause music">
-        <div class="vinyl-grooves"></div>
-        <div class="vinyl-label">
-          <span>GAB</span>
-          <small>LO-FI</small>
-        </div>
-        <div class="vinyl-spindle"></div>
+    <!-- THE DOOR SCENE -->
+    <main class="door-scene">
+      <div class="door-base">
+        <img src="images/door.png" alt="A teal door with items around it" class="door-img">
+        <div class="awning-tint" aria-hidden="true"></div>
+        <div class="porch-glow" aria-hidden="true"></div>
       </div>
-      <div class="tonearm" id="tonearm" aria-hidden="true"></div>
-    </div>
-    <div class="player-info">
-      <div class="track-title" id="trackTitle">Porch Rain (Cozy Mix)</div>
-      <div class="player-controls">
-        <button type="button" id="playPauseBtn" class="player-btn" aria-label="Play music">▶ Play</button>
-        <button type="button" id="nextTrackBtn" class="player-btn" aria-label="Next track">⏭</button>
+
+      <!-- Porch Sconces (right sconce shifted slightly right) -->
+      <div class="sconce sconce-left" aria-hidden="true">
+        <svg viewBox="0 0 40 60" width="100%" height="100%">
+          <path d="M12 10 L28 10 L24 4 L16 4 Z" fill="#2b2d30" stroke="#18191b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M10 10 L30 10 L26 32 L14 32 Z" class="sconce-glass" stroke="#18191b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14 32 L26 32 L22 38 L18 38 Z" fill="#2b2d30" stroke="#18191b" stroke-width="2"/>
+          <circle cx="20" cy="21" r="4" class="sconce-bulb"/>
+        </svg>
       </div>
-    </div>
-  </aside>
+      <div class="sconce sconce-right" aria-hidden="true">
+        <svg viewBox="0 0 40 60" width="100%" height="100%">
+          <path d="M12 10 L28 10 L24 4 L16 4 Z" fill="#2b2d30" stroke="#18191b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M10 10 L30 10 L26 32 L14 32 Z" class="sconce-glass" stroke="#18191b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14 32 L26 32 L22 38 L18 38 Z" fill="#2b2d30" stroke="#18191b" stroke-width="2"/>
+          <circle cx="20" cy="21" r="4" class="sconce-bulb"/>
+        </svg>
+      </div>
 
-  <!-- THE DOOR: main interactive scene -->
-  <main class="door-scene">
-    <div class="door-base">
-      <img src="images/door.png" alt="A teal door with items around it" class="door-img">
-      <!-- Awning color overlay for Day/Night transitions -->
-      <div class="awning-tint" aria-hidden="true"></div>
-      <!-- Warm porch light glow (visible at night) -->
-      <div class="porch-glow" aria-hidden="true"></div>
-    </div>
+      <!-- Nameplate aligned inside the door rail gap -->
+      <button
+        type="button"
+        class="item nameplate"
+        data-bs-toggle="modal"
+        data-bs-target="#about"
+        aria-label="About me"
+        @click="playKnock"
+      >
+        <img src="images/nameplate.png" alt="Gab nameplate - About me">
+      </button>
 
-    <!-- Porch sconces (light up warmly at night) -->
-    <div class="sconce sconce-left" aria-hidden="true">
-      <svg viewBox="0 0 40 60" width="100%" height="100%">
-        <path d="M12 10 L28 10 L24 4 L16 4 Z" fill="#2b2d30" stroke="#18191b" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M10 10 L30 10 L26 32 L14 32 Z" class="sconce-glass" stroke="#18191b" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M14 32 L26 32 L22 38 L18 38 Z" fill="#2b2d30" stroke="#18191b" stroke-width="2"/>
-        <circle cx="20" cy="21" r="4" class="sconce-bulb"/>
-      </svg>
-    </div>
-    <div class="sconce sconce-right" aria-hidden="true">
-      <svg viewBox="0 0 40 60" width="100%" height="100%">
-        <path d="M12 10 L28 10 L24 4 L16 4 Z" fill="#2b2d30" stroke="#18191b" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M10 10 L30 10 L26 32 L14 32 Z" class="sconce-glass" stroke="#18191b" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M14 32 L26 32 L22 38 L18 38 Z" fill="#2b2d30" stroke="#18191b" stroke-width="2"/>
-        <circle cx="20" cy="21" r="4" class="sconce-bulb"/>
-      </svg>
-    </div>
+      <!-- Mini Bookshelf replacing the old bottom-left stack of books -->
+      <button
+        type="button"
+        class="item mini-shelf-btn"
+        data-bs-toggle="modal"
+        data-bs-target="#favorites"
+        aria-label="Favorites and Currently Watching, Playing, Reading"
+        @click="playKnock"
+      >
+        <svg viewBox="0 0 130 165" width="100%" height="100%" aria-hidden="true">
+          <!-- Scalloped wooden top -->
+          <path d="M12 20 Q22 6 32 20 Q42 6 52 20 Q62 6 72 20 Q82 6 92 20 Q102 6 112 20 L116 20 L116 156 L12 156 Z" fill="#e5c79e" stroke="#2f2116" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="17" y="25" width="94" height="123" fill="#c9a273" stroke="#2f2116" stroke-width="2"/>
+          <!-- 4 Shelves -->
+          <rect x="17" y="53" width="94" height="5" fill="#ebd2ad" stroke="#2f2116" stroke-width="2"/>
+          <rect x="17" y="84" width="94" height="5" fill="#ebd2ad" stroke="#2f2116" stroke-width="2"/>
+          <rect x="17" y="115" width="94" height="5" fill="#ebd2ad" stroke="#2f2116" stroke-width="2"/>
+          <!-- Row 1: books & candles -->
+          <rect x="22" y="31" width="9" height="22" rx="1" fill="#5e7c8a" stroke="#222" stroke-width="1.5"/>
+          <rect x="32" y="33" width="8" height="20" rx="1" fill="#c46d5e" stroke="#222" stroke-width="1.5"/>
+          <rect x="41" y="32" width="9" height="21" rx="1" fill="#d9a55b" stroke="#222" stroke-width="1.5"/>
+          <rect x="51" y="45" width="22" height="8" rx="1" fill="#a85b4c" stroke="#222" stroke-width="1.5"/>
+          <rect x="88" y="38" width="6" height="15" rx="1" fill="#f3d07a" stroke="#222" stroke-width="1.5"/>
+          <rect x="96" y="42" width="6" height="11" rx="1" fill="#f8efe0" stroke="#222" stroke-width="1.5"/>
+          <!-- Row 2: clock & books -->
+          <circle cx="34" cy="70" r="10" fill="#eef4f7" stroke="#222" stroke-width="1.8"/>
+          <line x1="34" y1="70" x2="34" y2="63" stroke="#222" stroke-width="1.5"/>
+          <line x1="34" y1="70" x2="40" y2="70" stroke="#222" stroke-width="1.5"/>
+          <rect x="58" y="62" width="8" height="22" rx="1" fill="#8b5d57" stroke="#222" stroke-width="1.5"/>
+          <rect x="67" y="61" width="9" height="23" rx="1" fill="#f1e0d6" stroke="#222" stroke-width="1.5"/>
+          <rect x="77" y="63" width="9" height="21" rx="1" fill="#466967" stroke="#222" stroke-width="1.5"/>
+          <rect x="87" y="62" width="9" height="22" rx="1" fill="#d6a58e" stroke="#222" stroke-width="1.5"/>
+          <!-- Row 3: books & cactus -->
+          <rect x="22" y="92" width="8" height="23" rx="1" fill="#3a4c5e" stroke="#222" stroke-width="1.5"/>
+          <rect x="31" y="94" width="9" height="21" rx="1" fill="#c97b63" stroke="#222" stroke-width="1.5"/>
+          <path d="M55 107 L67 107 L65 115 L57 115 Z" fill="#c87b48" stroke="#222" stroke-width="1.5"/>
+          <path d="M61 93 C57 93 57 107 61 107 C65 107 65 93 61 93 Z" fill="#2d9d6b" stroke="#222" stroke-width="1.5"/>
+          <rect x="79" y="93" width="8" height="22" rx="1" fill="#5b4b5c" stroke="#222" stroke-width="1.5"/>
+          <rect x="88" y="95" width="8" height="20" rx="1" fill="#b48a78" stroke="#222" stroke-width="1.5"/>
+          <!-- Row 4: teddy bear & books -->
+          <circle cx="34" cy="134" r="7" fill="#b57c58" stroke="#222" stroke-width="1.5"/>
+          <circle cx="29" cy="127" r="3" fill="#b57c58" stroke="#222" stroke-width="1.3"/>
+          <circle cx="39" cy="127" r="3" fill="#b57c58" stroke="#222" stroke-width="1.3"/>
+          <rect x="64" y="127" width="8" height="21" rx="1" fill="#d9dedd" stroke="#222" stroke-width="1.5"/>
+          <rect x="73" y="127" width="8" height="21" rx="1" fill="#a2b4b3" stroke="#222" stroke-width="1.5"/>
+          <rect x="82" y="127" width="8" height="21" rx="1" fill="#637074" stroke="#222" stroke-width="1.5"/>
+          <rect x="91" y="127" width="8" height="21" rx="1" fill="#4f5d61" stroke="#222" stroke-width="1.5"/>
+        </svg>
+      </button>
 
-    <!-- Nameplate placed beside the doorknob like the TAESAN reference -->
-    <button type="button" class="item nameplate" data-bs-toggle="modal" data-bs-target="#about" data-label="About me">
-      <img src="images/nameplate.png" alt="Gab nameplate - About me">
-    </button>
+      <!-- Tall Mailbox beside the door (rising from floor to nameplate height) -->
+      <button
+        type="button"
+        class="item mailbox-btn"
+        data-bs-toggle="modal"
+        data-bs-target="#mailbox"
+        aria-label="Leave a private letter in the mailbox"
+        @click="playKnock"
+      >
+        <svg viewBox="0 0 110 260" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <!-- Tall wooden post reaching the floor -->
+          <rect x="46" y="72" width="18" height="184" rx="2" fill="#8b6548" stroke="#222" stroke-width="3"/>
+          <line x1="51" y1="78" x2="51" y2="250" stroke="#6d4c33" stroke-width="2"/>
+          <rect x="34" y="248" width="42" height="8" rx="3" fill="#6d4c33" stroke="#222" stroke-width="2.5"/>
+          <!-- Red mailbox body -->
+          <path d="M18 46 C18 24 44 22 62 22 L86 22 C96 22 100 32 100 46 L100 74 L18 74 Z" fill="#d1493b" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Front door -->
+          <path d="M18 46 C18 30 37 26 37 46 L37 74 L18 74 Z" fill="#9c2f24" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Envelope peeking out -->
+          <polygon points="21,54 45,49 47,67 23,71" fill="#f9f2dc" stroke="#222" stroke-width="2"/>
+          <polyline points="21,54 34,61 45,49" fill="none" stroke="#c85a4b" stroke-width="2"/>
+          <!-- Yellow flag -->
+          <line x1="72" y1="40" x2="72" y2="14" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+          <rect x="72" y="12" width="16" height="10" rx="1" fill="#f2c14e" stroke="#222" stroke-width="2"/>
+        </svg>
+      </button>
 
-    <!-- Stack of books -->
-    <button type="button" class="item books" data-bs-toggle="modal" data-bs-target="#favorites" data-label="Favorites">
-      <img src="images/books.png" alt="Stack of books - Favorites">
-    </button>
+      <!-- Laptop & Card Binder placed aside to the right of the mailbox -->
+      <button
+        type="button"
+        class="item laptop"
+        data-bs-toggle="modal"
+        data-bs-target="#lessons"
+        aria-label="Lessons and notes"
+        @click="playKnock"
+      >
+        <img src="images/laptop.png" alt="Laptop - Lessons and notes">
+      </button>
 
-    <!-- Card binder -->
-    <button type="button" class="item binder" data-bs-toggle="modal" data-bs-target="#cards" data-label="Card collection">
-      <img src="images/binder.png" alt="Card binder - Card collection">
-    </button>
+      <button
+        type="button"
+        class="item binder"
+        data-bs-toggle="modal"
+        data-bs-target="#cards"
+        aria-label="Card collection"
+        @click="playKnock"
+      >
+        <img src="images/binder.png" alt="Card binder - Card collection">
+      </button>
 
-    <!-- Laptop -->
-    <button type="button" class="item laptop" data-bs-toggle="modal" data-bs-target="#lessons" data-label="Lessons">
-      <img src="images/laptop.png" alt="Laptop - Lessons and notes">
-    </button>
-
-    <!-- Mini Bookshelf ("Now" / Currently watching, playing, reading) -->
-    <button type="button" class="item mini-shelf-btn" data-bs-toggle="modal" data-bs-target="#nowShelf" data-label="Currently / Now" aria-label="Mini bookshelf - Currently watching, playing, and reading">
-      <svg viewBox="0 0 110 130" width="100%" height="100%" aria-hidden="true">
-        <!-- Scalloped wooden top -->
-        <path d="M12 18 Q20 6 28 18 Q36 6 44 18 Q52 6 60 18 Q68 6 76 18 Q84 6 92 18 L92 122 L12 122 Z" fill="#e5c79e" stroke="#3b2b1d" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="16" y="22" width="72" height="96" fill="#d3b083" stroke="#3b2b1d" stroke-width="2"/>
-        <!-- Shelves -->
-        <rect x="16" y="47" width="72" height="5" fill="#ebd2ad" stroke="#3b2b1d" stroke-width="2"/>
-        <rect x="16" y="74" width="72" height="5" fill="#ebd2ad" stroke="#3b2b1d" stroke-width="2"/>
-        <rect x="16" y="101" width="72" height="5" fill="#ebd2ad" stroke="#3b2b1d" stroke-width="2"/>
-        <!-- Top shelf: tiny books & candles -->
-        <rect x="20" y="27" width="8" height="20" rx="1" fill="#5e7c8a" stroke="#222" stroke-width="1.5"/>
-        <rect x="29" y="29" width="7" height="18" rx="1" fill="#c46d5e" stroke="#222" stroke-width="1.5"/>
-        <rect x="37" y="28" width="8" height="19" rx="1" fill="#d9a55b" stroke="#222" stroke-width="1.5"/>
-        <rect x="72" y="34" width="5" height="13" rx="1" fill="#f3d07a" stroke="#222" stroke-width="1.5"/>
-        <rect x="79" y="37" width="5" height="10" rx="1" fill="#f8efe0" stroke="#222" stroke-width="1.5"/>
-        <!-- Middle shelf: clock & books -->
-        <circle cx="30" cy="62" r="9" fill="#eef4f7" stroke="#222" stroke-width="1.8"/>
-        <line x1="30" y1="62" x2="30" y2="56" stroke="#222" stroke-width="1.5"/>
-        <line x1="30" y1="62" x2="35" y2="62" stroke="#222" stroke-width="1.5"/>
-        <rect x="52" y="55" width="7" height="19" rx="1" fill="#8b5d57" stroke="#222" stroke-width="1.5"/>
-        <rect x="60" y="54" width="8" height="20" rx="1" fill="#f1e0d6" stroke="#222" stroke-width="1.5"/>
-        <rect x="69" y="56" width="8" height="18" rx="1" fill="#466967" stroke="#222" stroke-width="1.5"/>
-        <!-- Third shelf: books & tiny cactus -->
-        <rect x="21" y="81" width="7" height="20" rx="1" fill="#3a4c5e" stroke="#222" stroke-width="1.5"/>
-        <rect x="29" y="83" width="8" height="18" rx="1" fill="#c97b63" stroke="#222" stroke-width="1.5"/>
-        <path d="M47 93 L57 93 L55 101 L49 101 Z" fill="#c87b48" stroke="#222" stroke-width="1.5"/>
-        <path d="M52 82 C49 82 49 93 52 93 C55 93 55 82 52 82 Z" fill="#2d9d6b" stroke="#222" stroke-width="1.5"/>
-        <rect x="68" y="82" width="7" height="19" rx="1" fill="#5b4b5c" stroke="#222" stroke-width="1.5"/>
-        <rect x="76" y="84" width="7" height="17" rx="1" fill="#b48a78" stroke="#222" stroke-width="1.5"/>
-        <!-- Bottom shelf: tiny bear & books -->
-        <circle cx="30" cy="112" r="5" fill="#b57c58" stroke="#222" stroke-width="1.5"/>
-        <circle cx="26" cy="107" r="2.2" fill="#b57c58" stroke="#222" stroke-width="1.2"/>
-        <circle cx="34" cy="107" r="2.2" fill="#b57c58" stroke="#222" stroke-width="1.2"/>
-        <rect x="55" y="108" width="7" height="10" rx="1" fill="#d9dedd" stroke="#222" stroke-width="1.4"/>
-        <rect x="63" y="108" width="7" height="10" rx="1" fill="#a2b4b3" stroke="#222" stroke-width="1.4"/>
-        <rect x="71" y="108" width="7" height="10" rx="1" fill="#637074" stroke="#222" stroke-width="1.4"/>
-      </svg>
-    </button>
-
-    <!-- Red Mailbox beside the door -->
-    <button type="button" class="item mailbox-btn" data-bs-toggle="modal" data-bs-target="#mailbox" data-label="Leave a letter" aria-label="Mailbox - Leave a private letter for Gab">
-      <svg viewBox="0 0 110 130" width="100%" height="100%" aria-hidden="true">
-        <!-- Wooden post -->
-        <rect x="44" y="64" width="16" height="60" rx="2" fill="#8b6548" stroke="#222" stroke-width="3"/>
-        <line x1="48" y1="68" x2="48" y2="120" stroke="#6d4c33" stroke-width="2"/>
-        <!-- Mailbox body -->
-        <path d="M18 42 C18 22 44 20 62 20 L84 20 C94 20 98 30 98 44 L98 66 L18 66 Z" fill="#d1493b" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-        <!-- Front opening / door -->
-        <path d="M18 42 C18 27 36 24 36 42 L36 66 L18 66 Z" fill="#9c2f24" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-        <!-- Envelope peeking out -->
-        <polygon points="22,48 44,44 46,60 24,64" fill="#f9f2dc" stroke="#222" stroke-width="2"/>
-        <polyline points="22,48 34,54 44,44" fill="none" stroke="#c85a4b" stroke-width="2"/>
-        <!-- Red flag -->
-        <line x1="70" y1="36" x2="70" y2="14" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-        <rect x="70" y="12" width="14" height="9" rx="1" fill="#f2c14e" stroke="#222" stroke-width="2"/>
-      </svg>
-    </button>
-  </main>
-
-  <!-- MODAL 1: About me (nameplate) -->
-  <div class="modal fade" id="about" tabindex="-1" aria-labelledby="aboutTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="aboutTitle">About Me</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      <!-- Wall-Mounted Cassette Tape Player on the right side of the wall -->
+      <aside :class="['cassette-wall', { 'is-playing': isPlaying }]" aria-label="Wall-mounted cassette tape player">
+        <div class="cassette-shell">
+          <div class="cassette-screws" aria-hidden="true"><span></span><span></span></div>
+          <div class="cassette-label-strip">
+            <span class="cassette-side">SIDE A</span>
+            <span class="cassette-track">{{ currentTrack.title }}</span>
+          </div>
+          <div class="cassette-window" @click="toggleCassette" role="button" tabindex="0" @keydown.enter.prevent="toggleCassette" @keydown.space.prevent="toggleCassette" aria-label="Play or pause cassette">
+            <div class="tape-reel"></div>
+            <div class="tape-bridge"></div>
+            <div class="tape-reel"></div>
+          </div>
+          <div class="cassette-controls">
+            <button type="button" class="cassette-btn" @click="toggleCassette">
+              {{ isPlaying ? '⏸ Pause' : '▶ Play' }}
+            </button>
+            <button type="button" class="cassette-btn" @click="nextTrack" aria-label="Next track">⏭</button>
+          </div>
         </div>
-        <div class="modal-body">
-          <div class="d-flex align-items-center gap-3 mb-4">
-            <img src="images/hanni.jpg" alt="Gabrielle Angela Veridiano" class="profile-pic rounded-circle border border-3 border-warning">
-            <div>
-              <h3 class="h5 mb-1">Gabrielle Angela Veridiano</h3>
-              <p class="mb-0 text-warning-emphasis">Hi!~ You can call me Gab :]</p>
+      </aside>
+    </main>
+
+    <!-- MODAL 1: About Me (Retro Y2K Browser Window) -->
+    <div class="modal fade" id="about" tabindex="-1" aria-labelledby="aboutTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content y2k-window">
+          <div class="y2k-titlebar">
+            <div class="y2k-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="y2k-tab" id="aboutTitle">ABOUT ME</div>
+            <div class="y2k-search">🔍 GAB'S PROFILE !!!</div>
+            <div class="y2k-win-btns">
+              <button type="button" class="y2k-win-btn" data-bs-dismiss="modal" aria-label="Close">×</button>
             </div>
           </div>
-
-          <h4 class="section-title">Education / Achievements</h4>
-          <div class="table-responsive">
-            <table class="table table-bordered table-hover align-middle mb-0">
-              <thead class="table-info">
-                <tr>
-                  <th>Level</th>
-                  <th>School</th>
-                  <th>Course/Strand</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>College</td>
-                  <td>Asia Pacific College</td>
-                  <td>BS in Computer Science with Specialization in Cybersecurity and Forensics</td>
-                </tr>
-                <tr>
-                  <td>Senior High School</td>
-                  <td>Pasay City National Science High School</td>
-                  <td>STEM</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="y2k-addressbar">
+            <span class="y2k-refresh">↻</span>
+            <span class="y2k-url">https://gab.veridiano/about-me</span>
+            <span class="y2k-mail-badge">✉</span>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: Favorites (books) -->
-  <div class="modal fade" id="favorites" tabindex="-1" aria-labelledby="favoritesTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="favoritesTitle">Favorites &amp; Interests</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <ul class="list-group mb-4">
-            <li class="list-group-item">Watch movies/series/youtube</li>
-            <li class="list-group-item">Play video games</li>
-            <li class="list-group-item">Read (fiction and non-fiction)</li>
-            <li class="list-group-item">Geek about the fandoms I'm in</li>
-          </ul>
-
-          <h4 class="section-title">Picture Gallery</h4>
-          <div class="row row-cols-2 row-cols-md-4 g-2">
-            <div class="col"><img src="images/jason.jpg" alt="Jason Todd" class="gallery-img rounded"></div>
-            <div class="col"><img src="images/claire.jpg" alt="Claire Redfield" class="gallery-img rounded"></div>
-            <div class="col"><img src="images/george.jpg" alt="George Harrison" class="gallery-img rounded"></div>
-            <div class="col"><img src="images/olivia.jpg" alt="Olivia Rodrigo" class="gallery-img rounded"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: Card Flip Gallery (binder) -->
-  <div class="modal fade" id="cards" tabindex="-1" aria-labelledby="cardsTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="cardsTitle">Card Collection — Click a Card to Flip</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Filter cards by game">
-            <button type="button" class="btn btn-sm btn-warning card-filter active" data-filter="all">All</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary card-filter" data-filter="pokemon">Pokémon</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary card-filter" data-filter="lorcana">Lorcana</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary card-filter" data-filter="lol">League of Legends</button>
-          </div>
-          <p class="small text-muted mb-3">Click or press Enter on any card to flip between front and back. Swap in your scanned card images in <code>js/script.js</code>.</p>
-          <div class="card-flip-grid" id="cardFlipGrid"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 4: Lessons and notes (laptop) -->
-  <div class="modal fade" id="lessons" tabindex="-1" aria-labelledby="lessonsTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="lessonsTitle">Lessons &amp; Notes</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <h4 class="section-title">IT Experience</h4>
-          <ul class="list-group mb-4">
-            <li class="list-group-item">Currently learning HTML, CSS, and GitHub</li>
-          </ul>
-
-          <h4 class="section-title">Learning Resources</h4>
-          <div class="list-group">
-            <a class="list-group-item list-group-item-action" href="https://www.w3schools.com/html/html_intro.asp" target="_blank" rel="noopener">W3Schools HTML Tutorial</a>
-            <a class="list-group-item list-group-item-action" href="https://github.com/silvermiszt/webprog-CF251-html-lessons" target="_blank" rel="noopener">My GitHub</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 5: Mini Bookshelf ("Now" — Currently Watching / Playing / Reading) -->
-  <div class="modal fade" id="nowShelf" tabindex="-1" aria-labelledby="nowShelfTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="nowShelfTitle">Mini Bookshelf — Currently Watching / Playing / Reading</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="mini-bookshelf-case">
-            <div class="shelf-plank-top"></div>
-
-            <!-- Shelf 1: Watching -->
-            <div class="shelf-row">
-              <div class="shelf-label">🎬 Watching</div>
-              <div class="shelf-items">
-                <div class="shelf-book book-coral" tabindex="0" data-note="Favorite comfort rewatch &amp; sci-fi pick">
-                  <span>Spider-Verse</span>
-                </div>
-                <div class="shelf-book book-teal" tabindex="0" data-note="Currently binging episodes">
-                  <span>Series Pick</span>
-                </div>
-                <div class="shelf-trinket" title="Cozy candles">🕯️</div>
+          <div class="modal-body y2k-body">
+            <div class="y2k-profile-card d-flex align-items-center gap-3 mb-4">
+              <div class="y2k-avatar-wrap">
+                <img
+                  v-if="!missingImgs.hanni"
+                  src="images/hanni.jpg"
+                  alt="Gabrielle Angela Veridiano"
+                  class="profile-pic"
+                  @error="missingImgs.hanni = true"
+                >
+                <div v-else class="y2k-avatar-fallback">G</div>
+              </div>
+              <div>
+                <h3 class="h5 fw-bold mb-1">Gabrielle Angela Veridiano</h3>
+                <p class="mb-0">Hi!~ You can call me <strong>Gab</strong> :]</p>
               </div>
             </div>
 
-            <!-- Shelf 2: Playing -->
-            <div class="shelf-row">
-              <div class="shelf-label">🎮 Playing</div>
-              <div class="shelf-items">
-                <div class="shelf-trinket" title="Vintage clock">🕰️</div>
-                <div class="shelf-book book-indigo" tabindex="0" data-note="Survival horror classic">
-                  <span>Resident Evil</span>
-                </div>
-                <div class="shelf-book book-amber" tabindex="0" data-note="Co-op &amp; Rift matches">
-                  <span>League</span>
+            <div class="y2k-section-label">Education / Achievements</div>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0 y2k-table">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>School</th>
+                    <th>Course / Strand</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>College</td>
+                    <td>Asia Pacific College</td>
+                    <td>BS in Computer Science with Specialization in Cybersecurity and Forensics</td>
+                  </tr>
+                  <tr>
+                    <td>Senior High School</td>
+                    <td>Pasay City National Science High School</td>
+                    <td>STEM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="y2k-statusbar">
+            <span>Loading...</span>
+            <div class="y2k-progress-blocks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: Favorites & Mini Bookshelf (Retro Y2K Browser Window inspired by Pic 1) -->
+    <div class="modal fade" id="favorites" tabindex="-1" aria-labelledby="favoritesTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content y2k-window">
+          <div class="y2k-titlebar">
+            <div class="y2k-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="y2k-tab" id="favoritesTitle">BOOKSHELF</div>
+            <div class="y2k-search">🔍 FAVORITES &amp; CURRENTLY !!!</div>
+            <div class="y2k-win-btns">
+              <button type="button" class="y2k-win-btn" data-bs-dismiss="modal" aria-label="Close">×</button>
+            </div>
+          </div>
+          <div class="y2k-addressbar">
+            <span class="y2k-refresh">↻</span>
+            <span class="y2k-url">https://gab.veridiano/mini-bookshelf</span>
+            <span class="y2k-mail-badge">✉</span>
+          </div>
+          <div class="modal-body y2k-body">
+            <!-- Mini Wooden Bookshelf containing Favorites & Currently as Books -->
+            <div class="mini-bookshelf-case mb-3">
+              <div v-for="shelf in shelves" :key="shelf.id" class="shelf-row">
+                <div class="shelf-label">{{ shelf.label }}</div>
+                <div class="shelf-items">
+                  <button
+                    v-for="book in shelf.books"
+                    :key="book.title"
+                    type="button"
+                    :class="['shelf-book', book.color, { 'is-selected': selectedBook && selectedBook.title === book.title }]"
+                    @mouseenter="selectedBook = book"
+                    @focus="selectedBook = book"
+                    @click="selectedBook = book"
+                  >
+                    {{ book.title }}
+                  </button>
+                  <span v-for="(trinket, idx) in shelf.trinkets" :key="idx" class="shelf-trinket" aria-hidden="true">{{ trinket }}</span>
                 </div>
               </div>
             </div>
 
-            <!-- Shelf 3: Reading -->
-            <div class="shelf-row">
-              <div class="shelf-label">📖 Reading</div>
-              <div class="shelf-items">
-                <div class="shelf-book book-sage" tabindex="0" data-note="Fiction &amp; mystery shelf">
-                  <span>Fiction Pick</span>
+            <div class="y2k-note-box mb-4">
+              <strong v-if="selectedBook">{{ selectedBook.title }}:</strong>
+              <span>{{ selectedBook ? selectedBook.note : 'Hover or click any book on the shelf to read its note!' }}</span>
+            </div>
+
+            <!-- Retro Y2K Member-Card Style Picture Gallery (inspired by Pic 1) -->
+            <div class="y2k-section-label">Favorite People &amp; Characters</div>
+            <div class="y2k-gallery-grid">
+              <div v-for="person in galleryPeople" :key="person.name" :class="['y2k-mini-card', person.theme]">
+                <div class="y2k-mini-top">
+                  <div class="y2k-dots-sm" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="y2k-mini-title">{{ person.name }}</span>
                 </div>
-                <div class="shelf-trinket" title="Mini potted cactus">🌵</div>
-                <div class="shelf-book book-plum" tabindex="0" data-note="Non-fiction &amp; tech reads">
-                  <span>Cyber Notes</span>
+                <div class="y2k-mini-inner">
+                  <div class="y2k-mini-photo">
+                    <img
+                      v-if="!missingImgs[person.key]"
+                      :src="person.src"
+                      :alt="person.name"
+                      @error="missingImgs[person.key] = true"
+                    >
+                    <div v-else class="y2k-photo-fallback">
+                      <span>{{ person.emoji }}</span>
+                      <small>{{ person.name }}</small>
+                    </div>
+                  </div>
+                  <div class="y2k-mini-meta">
+                    <div class="y2k-meta-tag">{{ person.tag }}</div>
+                    <p class="mb-0 small">{{ person.caption }}</p>
+                  </div>
                 </div>
-                <div class="shelf-trinket" title="Tiny teddy bear">🧸</div>
               </div>
             </div>
           </div>
-          <p class="shelf-note-preview mt-3 mb-0" id="shelfNotePreview">Hover or tap any book on the shelf to see a note!</p>
+          <div class="y2k-statusbar">
+            <span>Loading...</span>
+            <div class="y2k-progress-blocks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 3: Card Flip Gallery (Retro Y2K Browser Window) -->
+    <div class="modal fade" id="cards" tabindex="-1" aria-labelledby="cardsTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content y2k-window">
+          <div class="y2k-titlebar">
+            <div class="y2k-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="y2k-tab" id="cardsTitle">CARD BINDER</div>
+            <div class="y2k-search">🔍 CLICK A CARD TO FLIP</div>
+            <div class="y2k-win-btns">
+              <button type="button" class="y2k-win-btn" data-bs-dismiss="modal" aria-label="Close">×</button>
+            </div>
+          </div>
+          <div class="y2k-addressbar">
+            <span class="y2k-refresh">↻</span>
+            <span class="y2k-url">https://gab.veridiano/card-collection</span>
+            <span class="y2k-mail-badge">✉</span>
+          </div>
+          <div class="modal-body y2k-body">
+            <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Filter cards by game">
+              <button
+                v-for="tab in cardFilters"
+                :key="tab.id"
+                type="button"
+                :class="['y2k-filter-btn', { active: activeCardFilter === tab.id }]"
+                @click="activeCardFilter = tab.id"
+              >
+                {{ tab.label }}
+              </button>
+            </div>
+            <p class="small text-muted mb-3">Click or press Enter on any card to flip between front and back. Add your scanned cards in <code>js/script.js</code>.</p>
+            <div class="card-flip-grid">
+              <div
+                v-for="card in filteredCards"
+                :key="card.id"
+                :class="['flip-card', { 'is-flipped': flippedCards[card.id] }]"
+                tabindex="0"
+                role="button"
+                :aria-label="card.name + ' (' + card.label + ') - click to flip'"
+                @click="toggleFlip(card.id)"
+                @keydown.enter.prevent="toggleFlip(card.id)"
+                @keydown.space.prevent="toggleFlip(card.id)"
+              >
+                <div class="flip-card-inner">
+                  <div class="flip-card-front">
+                    <img v-if="card.frontImg" :src="card.frontImg" :alt="card.name + ' front'">
+                    <div v-else :class="['flip-card-art-placeholder', 'theme-' + card.category]">
+                      <span>{{ card.label }}</span>
+                      <small>{{ card.set }}</small>
+                    </div>
+                    <div class="flip-card-meta">
+                      <span>{{ card.name }}</span>
+                      <span>↻ Flip</span>
+                    </div>
+                  </div>
+                  <div class="flip-card-back">
+                    <img v-if="card.backImg" :src="card.backImg" :alt="card.name + ' back'" class="flip-back-img">
+                    <template v-else>
+                      <span class="back-badge">{{ card.label }}</span>
+                      <strong>{{ card.name }}</strong>
+                      <p class="small mb-0">{{ card.note }}</p>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="y2k-statusbar">
+            <span>Loading...</span>
+            <div class="y2k-progress-blocks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 4: Lessons & Notes (Retro Y2K Browser Window) -->
+    <div class="modal fade" id="lessons" tabindex="-1" aria-labelledby="lessonsTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content y2k-window">
+          <div class="y2k-titlebar">
+            <div class="y2k-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="y2k-tab" id="lessonsTitle">LESSONS</div>
+            <div class="y2k-search">🔍 NOTES &amp; CODE</div>
+            <div class="y2k-win-btns">
+              <button type="button" class="y2k-win-btn" data-bs-dismiss="modal" aria-label="Close">×</button>
+            </div>
+          </div>
+          <div class="y2k-addressbar">
+            <span class="y2k-refresh">↻</span>
+            <span class="y2k-url">https://gab.veridiano/lessons</span>
+            <span class="y2k-mail-badge">✉</span>
+          </div>
+          <div class="modal-body y2k-body">
+            <div class="y2k-section-label">IT Experience</div>
+            <ul class="list-group mb-4 y2k-list">
+              <li class="list-group-item">Currently learning HTML, CSS, JavaScript, Bootstrap 5, and Vue.js</li>
+            </ul>
+
+            <div class="y2k-section-label">Learning Resources</div>
+            <div class="list-group y2k-list">
+              <a class="list-group-item list-group-item-action" href="https://www.w3schools.com/html/html_intro.asp" target="_blank" rel="noopener">W3Schools HTML Tutorial</a>
+              <a class="list-group-item list-group-item-action" href="https://github.com/silvermiszt/webprog-CF251-html-lessons" target="_blank" rel="noopener">My GitHub</a>
+            </div>
+          </div>
+          <div class="y2k-statusbar">
+            <span>Loading...</span>
+            <div class="y2k-progress-blocks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 5: Private Mailbox (Retro Y2K Browser Window) -->
+    <div class="modal fade" id="mailbox" tabindex="-1" aria-labelledby="mailboxTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content y2k-window">
+          <div class="y2k-titlebar">
+            <div class="y2k-dots" aria-hidden="true"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="y2k-tab" id="mailboxTitle">MAILBOX</div>
+            <div class="y2k-search">🔍 PRIVATE LETTERS</div>
+            <div class="y2k-win-btns">
+              <button type="button" class="y2k-win-btn" data-bs-dismiss="modal" aria-label="Close">×</button>
+            </div>
+          </div>
+          <div class="y2k-addressbar">
+            <span class="y2k-refresh">↻</span>
+            <span class="y2k-url">https://gab.veridiano/mailbox</span>
+            <span class="y2k-mail-badge">✉</span>
+          </div>
+          <div class="modal-body y2k-body">
+            <p class="small text-muted mb-3">
+              Drop a private note, feedback, or anything you'd like to say. Only Gab can read letters sent to this mailbox.
+            </p>
+            <form @submit.prevent="submitLetter">
+              <div class="mb-3">
+                <label for="senderName" class="form-label fw-bold">Your Name <span class="text-muted fw-normal">(optional)</span></label>
+                <input type="text" class="form-control y2k-input" id="senderName" v-model="mailboxForm.name" placeholder="Anonymous visitor" maxlength="80">
+              </div>
+              <div class="mb-3">
+                <label for="letterText" class="form-label fw-bold">Letter <span class="text-danger">*</span></label>
+                <textarea class="form-control y2k-input" id="letterText" v-model="mailboxForm.letter" rows="4" placeholder="Write your message here..." required maxlength="2000"></textarea>
+              </div>
+              <button type="submit" class="y2k-submit-btn w-100" :disabled="mailboxSending">
+                {{ mailboxSending ? 'Dropping letter...' : 'Drop Letter in Mailbox' }}
+              </button>
+            </form>
+            <div v-if="mailboxSuccess" class="alert alert-success mt-3 mb-0" role="status">{{ mailboxSuccess }}</div>
+            <div v-if="mailboxError" class="alert alert-danger mt-3 mb-0" role="alert">{{ mailboxError }}</div>
+          </div>
+          <div class="y2k-statusbar">
+            <span>Loading...</span>
+            <div class="y2k-progress-blocks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 6: Private Mailbox -->
-  <div class="modal fade" id="mailbox" tabindex="-1" aria-labelledby="mailboxTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="mailboxTitle">Leave a Letter for Gab</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p class="small text-muted mb-3">
-            Drop a private note, feedback, or anything you'd like to share. Only Gab can read letters sent to this mailbox.
-          </p>
-          <form id="mailboxForm">
-            <div class="mb-3">
-              <label for="senderName" class="form-label">Your Name <span class="text-muted">(optional)</span></label>
-              <input type="text" class="form-control" id="senderName" name="name" placeholder="Anonymous visitor" maxlength="80">
-            </div>
-            <div class="mb-3">
-              <label for="letterText" class="form-label">Letter <span class="text-danger">*</span></label>
-              <textarea class="form-control" id="letterText" name="letter" rows="4" placeholder="Write your message here..." required maxlength="2000"></textarea>
-            </div>
-            <button type="submit" class="btn btn-warning fw-bold w-100" id="sendLetterBtn">Drop Letter in Mailbox</button>
-          </form>
-          <div class="alert alert-success mt-3 d-none" id="mailboxSuccess" role="status"></div>
-          <div class="alert alert-danger mt-3 d-none" id="mailboxError" role="alert"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bootstrap JavaScript (makes the modals open and close) -->
+  <!-- Bootstrap 5 JS (bare modal support) -->
   <script src="js/bootstrap.bundle.min.js"></script>
-  <!-- My own JavaScript (must come after Bootstrap) -->
+  <!-- Vue 3 JS -->
+  <script src="js/vue.global.prod.js"></script>
+  <!-- App JavaScript (Vue.js) -->
   <script src="js/script.js"></script>
 </body>
 </html>
