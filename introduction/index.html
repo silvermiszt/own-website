@@ -10,27 +10,33 @@
   <link href="css/bootstrap.min.css" rel="stylesheet">
   <!-- My own CSS -->
   <link rel="stylesheet" href="css/css-grid.css?version=0.6">
+  <link rel="stylesheet" href="css/cozy.css">
 </head>
 <body class="d-flex align-items-center justify-content-center min-vh-100">
 
   <!-- THE DOOR: only thing you see on the page -->
   <!-- data-bs-toggle + data-bs-target = Bootstrap opens the modal with that id -->
-  <main class="door-scene">
+  <button id="theme" class="theme-toggle" type="button" aria-pressed="false">☾ Night mode</button>
+<main class="door-scene">
     <img src="images/door.jpg" alt="A teal door with items around it">
+<div class="awning-tint" aria-hidden="true"></div><div class="porch-light" aria-hidden="true">✦</div>
 
     <button type="button" class="item nameplate" data-bs-toggle="modal" data-bs-target="#about" data-label="About me">
-      <img src="images/nameplate.jpg" alt="Gab nameplate - About me">
+      <span class="plate">GAB</span>
     </button>
     <button type="button" class="item books" data-bs-toggle="modal" data-bs-target="#favorites" data-label="Favorites">
-      <img src="images/books.jpg" alt="Stack of books - Favorites">
+      <img src="images/books-art.svg" alt="Stack of books - Favorites">
     </button>
     <button type="button" class="item binder" data-bs-toggle="modal" data-bs-target="#cards" data-label="Card collection">
-      <img src="images/binder.jpg" alt="Card binder - Card collection">
+      <img src="images/binder-art.svg" alt="Card binder - Card collection">
     </button>
     <button type="button" class="item laptop" data-bs-toggle="modal" data-bs-target="#lessons" data-label="Lessons">
-      <img src="images/laptop.jpg" alt="Laptop - Lessons and notes">
+      <img src="images/laptop-art.svg" alt="Laptop - Lessons and notes">
     </button>
-  </main>
+  <button class="item shelf" type="button" data-bs-toggle="modal" data-bs-target="#now" data-label="Currently"><img src="images/shelf-art.svg" alt="Mini bookshelf"></button>
+<button class="item mailbox" type="button" data-bs-toggle="modal" data-bs-target="#letters" data-label="Leave a letter"><img src="images/mail-art.svg" alt="Mailbox"></button>
+<button class="item player" type="button" data-bs-toggle="modal" data-bs-target="#music" data-label="Music"><img src="images/player-art.svg" alt="Record player"></button>
+</main>
 
   <!-- MODAL 1: About me (nameplate) -->
   <div class="modal fade" id="about" tabindex="-1" aria-labelledby="aboutTitle" aria-hidden="true">
@@ -120,7 +126,7 @@
             <span class="badge text-bg-warning fs-6">Lorcana</span>
             <span class="badge text-bg-warning fs-6">League of Legends</span>
           </div>
-          <!-- Add photos of your cards here later -->
+          <div id="card-gallery" class="card-gallery mt-3"></div><p class="small mt-3">Tap a card to flip it. Scans coming soon.</p>
         </div>
       </div>
     </div>
@@ -150,9 +156,13 @@
     </div>
   </div>
 
+  <div class="modal fade" id="now" tabindex="-1" aria-labelledby="nowTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="nowTitle">On my little bookshelf</h2><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="mini-shelves"><section><h3>Currently watching</h3><p>Movie / series title coming soon</p></section><section><h3>Currently playing</h3><p>Game title coming soon</p></section><section><h3>Currently reading</h3><p>Book title coming soon</p></section><section><h3>Favorites</h3><p>Movies, games and books to be added.</p></section></div></div></div></div></div>
+<div class="modal fade" id="music" tabindex="-1" aria-labelledby="musicTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="musicTitle">Gab's record corner</h2><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body text-center"><div class="turntable"><div id="record" class="record"></div><div class="tonearm"></div></div><p id="track-status" role="status">Music coming soon.</p><audio id="audio" preload="none"></audio><button id="play" class="btn btn-outline-dark" disabled>Play</button><label class="d-block mt-3">Volume <input id="volume" type="range" min="0" max="1" step=".05" value=".5"></label></div></div></div></div></div>
+<div class="modal fade" id="letters" tabindex="-1" aria-labelledby="lettersTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="lettersTitle">A little letter for Gab</h2><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body stationery"><form id="letter-form"><label class="form-label" for="sender">Name (optional)</label><input class="form-control mb-3" id="sender" name="name" maxlength="100" placeholder="Anonymous"><label class="form-label" for="letter">Dear Gab,</label><textarea class="form-control mb-3" id="letter" name="message" rows="6" required maxlength="5000"></textarea><div hidden><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><p class="small">Letters are intended for Gab's private email inbox and processed by Formspree. Please avoid sensitive information.</p><button id="send-letter" class="btn btn-dark" disabled>Seal &amp; send letter</button><p id="letter-status" role="status" class="mt-2">Mailbox is not connected yet.</p></form></div></div></div></div></div>
   <!-- Bootstrap JavaScript (makes the modals open and close) -->
   <script src="js/bootstrap.bundle.min.js"></script>
   <!-- My own JavaScript (must come after Bootstrap) -->
   <script src="js/script.js"></script>
+<script src="js/cozy.js"></script>
 </body>
 </html>
