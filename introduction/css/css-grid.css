@@ -1,42 +1,56 @@
-/* Cozy hand-drawn porch styling, Day/Night mode, Card Flip Gallery, Mini Bookshelf, Vinyl Player, and Mailbox */
+/* Cozy hand-drawn porch + Retro Y2K Browser Window modals (Flexbox & Grid + bare Bootstrap 5) */
 
 :root {
+  --door-size: min(580px, 72vw, 88vh);
   --wall-base: #f3ede0;
-  --wall-line: rgba(162, 149, 127, 0.22);
-  --sky-top: #bfe0f2;
+  --wall-line: rgba(154, 140, 118, 0.28);
+  --sky-top: #b9ddf2;
   --sky-bottom: #e8f3f9;
   --text-main: #222222;
-  --modal-header-bg: #1f4d4a;
-  --modal-header-fg: #f2c14e;
   --accent-amber: #f2c14e;
-  --wood-light: #e5c79e;
-  --wood-mid: #c89f6c;
   --wood-dark: #5e4128;
+  --y2k-ink: #222222;
+  --y2k-cream: #fbf6eb;
+  --y2k-bar: #e8d8cd;
+  --y2k-teal: #189a87;
 }
 
-body {
+.porch-wrapper {
   position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--wall-base);
-  /* Horizontal clapboard siding lines blended with the door illustration */
-  background-image:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0px,
-      transparent 46px,
-      var(--wall-line) 46px,
-      var(--wall-line) 48px
-    );
   font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
   color: var(--text-main);
   overflow-x: hidden;
   transition: background-color 0.6s ease, color 0.4s ease;
 }
 
-body.night-mode {
+.porch-wrapper.night-mode {
   --wall-base: #1f2735;
-  --wall-line: rgba(10, 14, 22, 0.45);
+  --wall-line: rgba(9, 13, 21, 0.55);
   --sky-top: #09111f;
   --sky-bottom: #18263d;
+}
+
+/* ---------- Aligned Full-Viewport Siding Wall ---------- */
+
+.wall-siding {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    180deg,
+    transparent calc(100% - 2px),
+    var(--wall-line) calc(100% - 2px),
+    var(--wall-line) 100%
+  );
+  background-size: 100% calc(var(--door-size) * 0.0883);
+  background-position: 0 calc(50vh - var(--door-size) * 0.5 + var(--door-size) * 0.145);
 }
 
 /* ---------- Sky Backdrop (Day / Night) ---------- */
@@ -47,7 +61,7 @@ body.night-mode {
   height: 22vh;
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 75%, transparent 100%);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
   transition: background 0.6s ease;
 }
 
@@ -66,25 +80,28 @@ body.night-mode {
   transition: opacity 0.6s ease;
 }
 
-body.night-mode .sky-stars {
-  opacity: 0.9;
+.night-mode .sky-stars {
+  opacity: 0.92;
 }
 
+/* Enlarged Sun in Day mode -> Crescent Moon in Night mode */
 .sky-celestial {
   position: absolute;
-  top: 18px;
-  left: 22px;
-  width: 38px;
-  height: 38px;
+  top: 16px;
+  left: 24px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: radial-gradient(circle, #ffe47a 30%, #f6be3b 100%);
-  box-shadow: 0 0 22px rgba(246, 190, 59, 0.65);
+  background: radial-gradient(circle, #ffe98a 35%, #f6be3b 100%);
+  box-shadow: 0 0 32px rgba(246, 190, 59, 0.72), 0 0 0 8px rgba(255, 232, 138, 0.22);
   transition: all 0.6s ease;
 }
 
-body.night-mode .sky-celestial {
+.night-mode .sky-celestial {
+  width: 52px;
+  height: 52px;
   background: transparent;
-  box-shadow: inset -11px -4px 0 0 #f7ebc1, 0 0 14px rgba(247, 235, 193, 0.35);
+  box-shadow: inset -14px -5px 0 0 #f7ebc1, 0 0 18px rgba(247, 235, 193, 0.35);
 }
 
 /* ---------- Day / Night Toggle Button ---------- */
@@ -113,7 +130,7 @@ body.night-mode .sky-celestial {
   transform: translateY(-2px);
 }
 
-body.night-mode .theme-toggle {
+.night-mode .theme-toggle {
   background: #223047;
   color: #f7ebc1;
   border-color: #f2c14e;
@@ -125,7 +142,8 @@ body.night-mode .theme-toggle {
 .door-scene {
   position: relative;
   z-index: 2;
-  width: min(620px, 95vw, 95vh);
+  width: var(--door-size);
+  transform: translateX(-6%);
 }
 
 .door-base {
@@ -133,18 +151,16 @@ body.night-mode .theme-toggle {
   width: 100%;
 }
 
-/* Opaque PNG door with zero translucency */
 .door-img {
   display: block;
   width: 100%;
   transition: filter 0.6s ease;
 }
 
-body.night-mode .door-img {
+.night-mode .door-img {
   filter: brightness(0.66) contrast(1.06) saturate(0.9);
 }
 
-/* Awning color shift between Day (blue) and Night (deep dusk indigo) */
 .awning-tint {
   position: absolute;
   inset: 0;
@@ -154,11 +170,10 @@ body.night-mode .door-img {
   transition: background-color 0.6s ease;
 }
 
-body.night-mode .awning-tint {
+.night-mode .awning-tint {
   background: rgba(24, 18, 58, 0.55);
 }
 
-/* Warm porch light glow at night */
 .porch-glow {
   position: absolute;
   left: 50%;
@@ -179,7 +194,7 @@ body.night-mode .awning-tint {
   z-index: 2;
 }
 
-body.night-mode .porch-glow {
+.night-mode .porch-glow {
   opacity: 1;
 }
 
@@ -197,8 +212,9 @@ body.night-mode .porch-glow {
   left: 24.5%;
 }
 
+/* Shifted further to the right per user feedback */
 .sconce-right {
-  right: 24.5%;
+  right: 21.5%;
 }
 
 .sconce-glass {
@@ -212,20 +228,20 @@ body.night-mode .porch-glow {
   transition: opacity 0.5s ease, fill 0.5s ease;
 }
 
-body.night-mode .sconce-glass {
+.night-mode .sconce-glass {
   fill: #ffd87d;
 }
 
-body.night-mode .sconce-bulb {
+.night-mode .sconce-bulb {
   fill: #fffbe6;
   opacity: 1;
 }
 
-body.night-mode .sconce {
+.night-mode .sconce {
   filter: drop-shadow(0 0 12px rgba(255, 206, 98, 0.9));
 }
 
-/* ---------- Interactive Items (NO mix-blend-mode -> 100% opaque!) ---------- */
+/* ---------- Interactive Porch Items (Opaque, NO yellow hover labels) ---------- */
 
 .item {
   position: absolute;
@@ -245,241 +261,576 @@ body.night-mode .sconce {
 }
 
 .item:hover {
-  transform: scale(1.07) rotate(-2deg);
+  transform: scale(1.06) rotate(-2deg);
 }
 
-body.night-mode .item {
+.night-mode .item {
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
 }
 
-/* Hover label pill */
-.item::after {
-  content: attr(data-label);
+/* Nameplate lowered slightly to fit cleanly in the middle door rail gap */
+.nameplate      { left: 39.5%; top: 49.4%; width: 24.5%; }
+
+/* Mini bookshelf replacing the old bottom-left stack of books */
+.mini-shelf-btn { left: 2%;    bottom: 5.5%; width: 26%; }
+
+/* Tall mailbox beside the door, rising from floor up to nameplate height */
+.mailbox-btn    { left: 65%;   bottom: 5.5%; width: 13.5%; height: 42%; }
+
+/* Laptop and card binder placed aside to the right of the mailbox */
+.laptop         { left: 78.5%; bottom: 5.5%; width: 20%; }
+.binder         { left: 97.5%; bottom: 5%;   width: 20.5%; }
+
+/* ---------- Wall-Mounted Cassette Tape Player (Right Wall) ---------- */
+
+.cassette-wall {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background-color: var(--accent-amber);
-  color: #222222;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1.5px solid #222222;
-  font-size: clamp(10px, 2.3vw, 13px);
-  font-weight: bold;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  pointer-events: none;
+  left: 82%;
+  top: 27%;
+  width: 29%;
+  z-index: 5;
 }
 
-.item:hover::after {
-  opacity: 1;
-}
-
-/* Item positions on the door scene */
-/* Nameplate placed beside the doorknob, matching the right reference picture */
-.nameplate      { left: 39.5%; top: 47.5%; width: 25%; }
-.books          { left: 0;     top: 63%;   width: 37%; }
-.binder         { left: 62%;   top: 63%;   width: 36%; }
-.laptop         { left: 33.6%; top: 68.4%; width: 35%; }
-.mini-shelf-btn { left: 4%;    top: 34%;   width: 18%; }
-.mailbox-btn    { right: 4%;   top: 41%;   width: 18%; }
-
-/* ---------- Cozy Hand-Drawn Vinyl Record Player ---------- */
-
-.vinyl-player {
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: #f8f0dc;
-  border: 2.5px solid #2b2d30;
-  border-radius: 14px;
-  box-shadow: 3px 4px 0 #2b2d30;
+.cassette-shell {
+  background: #f5ebd6;
+  border: 2.5px solid #222222;
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 3px 4px 0 #222222;
   transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
-body.night-mode .vinyl-player {
-  background: #232d3f;
-  color: #f4ebd0;
+.night-mode .cassette-shell {
+  background: #27344a;
+  color: #f7ebc1;
   border-color: #f2c14e;
   box-shadow: 3px 4px 0 #0a0f18;
 }
 
-.turntable {
-  position: relative;
-  width: 62px;
-  height: 62px;
-  flex-shrink: 0;
-  background: #c89f6c;
-  border: 2px solid #2b2d30;
-  border-radius: 10px;
+.cassette-screws {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.cassette-screws span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8c7b65;
+  border: 1px solid #222222;
+}
+
+.cassette-label-strip {
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-.vinyl-disc {
-  position: relative;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #383838 0%, #1c1c1e 65%, #111113 100%);
-  border: 1.5px solid #000000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  animation: vinyl-spin 3.2s linear infinite;
-  animation-play-state: paused;
-}
-
-.vinyl-player.is-playing .vinyl-disc {
-  animation-play-state: running;
-}
-
-.vinyl-grooves {
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-}
-
-.vinyl-label {
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  background: #189a87;
-  border: 1.5px solid #f2c14e;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #fffbe6;
-  font-size: 6px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.vinyl-label small {
-  font-size: 4.5px;
-  color: #f2c14e;
-}
-
-.vinyl-spindle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #f5f0e1;
-}
-
-.tonearm {
-  position: absolute;
-  top: 5px;
-  right: 4px;
-  width: 4px;
-  height: 28px;
-  background: #d9dee2;
-  border: 1px solid #2b2d30;
-  border-radius: 2px;
-  transform-origin: top center;
-  transform: rotate(-18deg);
-  transition: transform 0.35s ease;
-  pointer-events: none;
-}
-
-.vinyl-player.is-playing .tonearm {
-  transform: rotate(16deg);
-}
-
-@keyframes vinyl-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-.player-info {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.track-title {
-  font-size: 0.78rem;
+  gap: 6px;
+  background: #f2c14e;
+  color: #222222;
+  border: 1.5px solid #222222;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: clamp(8px, 1.1vw, 11px);
   font-weight: 700;
-  max-width: 150px;
+  margin-bottom: 6px;
+}
+
+.cassette-side {
+  background: #222222;
+  color: #f2c14e;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 0.85em;
+  flex-shrink: 0;
+}
+
+.cassette-track {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.player-controls {
+.cassette-window {
   display: flex;
-  gap: 6px;
-}
-
-.player-btn {
-  border: 1.5px solid #2b2d30;
+  align-items: center;
+  justify-content: space-between;
+  background: #2b2d30;
+  border: 2px solid #18191b;
   border-radius: 6px;
-  background: #f2c14e;
-  color: #222222;
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 2px 8px;
+  padding: 5px 10px;
+  margin-bottom: 6px;
   cursor: pointer;
 }
 
-.player-btn:hover {
-  background: #ffd166;
+.tape-reel {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f5ebd6 26%, #222222 28%, #222222 44%, #f5ebd6 46%, #f5ebd6 100%);
+  border: 2px dashed #222222;
+  animation: reel-spin 2.2s linear infinite;
+  animation-play-state: paused;
 }
 
-/* ---------- Bootstrap Modal Colors ---------- */
-
-.modal-header {
-  background-color: var(--modal-header-bg);
-  color: var(--modal-header-fg);
+.cassette-wall.is-playing .tape-reel {
+  animation-play-state: running;
 }
 
-.section-title {
-  color: rgb(182, 88, 0);
-  font-size: 1.2rem;
+.tape-bridge {
+  flex: 1;
+  height: 10px;
+  margin: 0 6px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #5c4033 0px, #5c4033 4px, #3b271e 4px, #3b271e 8px);
 }
 
-/* ---------- Modal Content ---------- */
+@keyframes reel-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.cassette-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.cassette-btn {
+  flex: 1;
+  border: 1.5px solid #222222;
+  border-radius: 5px;
+  background: #189a87;
+  color: #ffffff;
+  font-size: clamp(9px, 1.1vw, 12px);
+  font-weight: 700;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.cassette-btn:last-child {
+  flex: 0 0 auto;
+  background: #f2c14e;
+  color: #222222;
+}
+
+.cassette-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- Retro Y2K Browser Window Modals (Pic 1 reference) ---------- */
+
+.y2k-window {
+  background: var(--y2k-cream);
+  border: 2.5px solid var(--y2k-ink);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--y2k-ink);
+}
+
+.y2k-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--y2k-bar);
+  border-bottom: 2px solid var(--y2k-ink);
+  flex-wrap: wrap;
+}
+
+.y2k-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.y2k-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--y2k-ink);
+}
+
+.dot-r { background: #e76f51; }
+.dot-y { background: #f2c14e; }
+.dot-g { background: #52b788; }
+
+.y2k-tab {
+  background: #ffffff;
+  border: 2px solid var(--y2k-ink);
+  border-radius: 6px 6px 0 0;
+  padding: 2px 12px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.y2k-search {
+  flex: 1;
+  min-width: 140px;
+  background: #c85a32;
+  color: #ffffff;
+  border: 2px solid var(--y2k-ink);
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.y2k-win-btns {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.y2k-win-btn {
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--y2k-ink);
+  border-radius: 4px;
+  background: #d96b43;
+  color: #ffffff;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.y2k-addressbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #f2e8df;
+  border-bottom: 2px solid var(--y2k-ink);
+}
+
+.y2k-refresh {
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.y2k-url {
+  flex: 1;
+  background: #ffffff;
+  border: 2px solid var(--y2k-ink);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.82rem;
+  font-family: monospace;
+}
+
+.y2k-mail-badge {
+  background: #76b865;
+  color: #222222;
+  border: 2px solid var(--y2k-ink);
+  border-radius: 4px;
+  padding: 0 7px;
+  font-weight: 700;
+}
+
+.y2k-body {
+  background: #fdf9f2;
+  padding: 18px;
+}
+
+.y2k-section-label {
+  display: inline-block;
+  background: #1f4d4a;
+  color: #f2c14e;
+  border: 2px solid var(--y2k-ink);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.y2k-profile-card {
+  background: #ffffff;
+  border: 2px solid var(--y2k-ink);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 3px 3px 0 #189a87;
+}
+
+.y2k-avatar-wrap {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 2px solid var(--y2k-ink);
+  overflow: hidden;
+  background: #bfe9e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .profile-pic {
-  width: 90px;
-  height: 90px;
-  object-fit: cover;
-}
-
-.gallery-img {
   width: 100%;
-  height: 150px;
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.gallery-img:hover {
-  transform: scale(1.05);
-  filter: brightness(1.1);
+.y2k-avatar-fallback {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1f4d4a;
+}
+
+.y2k-table thead th {
+  background: #d3ede9;
+  border-color: var(--y2k-ink);
+}
+
+.y2k-table td {
+  border-color: var(--y2k-ink);
+}
+
+.y2k-list .list-group-item {
+  border: 2px solid var(--y2k-ink);
+  margin-bottom: 6px;
+  border-radius: 8px;
+}
+
+.y2k-input {
+  border: 2px solid var(--y2k-ink);
+  border-radius: 8px;
+}
+
+.y2k-submit-btn {
+  border: 2px solid var(--y2k-ink);
+  border-radius: 8px;
+  background: #f2c14e;
+  color: #222222;
+  font-weight: 800;
+  padding: 8px 14px;
+  box-shadow: 2px 3px 0 var(--y2k-ink);
+}
+
+.y2k-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: #e8d8cd;
+  border-top: 2px solid var(--y2k-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.y2k-progress-blocks {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+}
+
+.y2k-progress-blocks span {
+  width: 12px;
+  height: 11px;
+  border: 1.5px solid var(--y2k-ink);
+  background: #ffffff;
+}
+
+/* ---------- Retro Y2K Member-Style Picture Gallery Cards ---------- */
+
+.y2k-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.y2k-mini-card {
+  border: 2px solid var(--y2k-ink);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #189a87;
+}
+
+.y2k-mini-card.card-blue  { box-shadow: 4px 4px 0 #2d74b3; }
+.y2k-mini-card.card-pink  { box-shadow: 4px 4px 0 #d96b8c; }
+.y2k-mini-card.card-teal  { box-shadow: 4px 4px 0 #1f8a87; }
+.y2k-mini-card.card-sage  { box-shadow: 4px 4px 0 #769f7b; }
+
+.y2k-mini-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #e8d8cd;
+  border-bottom: 2px solid var(--y2k-ink);
+}
+
+.y2k-dots-sm {
+  display: flex;
+  gap: 3px;
+}
+
+.y2k-dots-sm span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--y2k-ink);
+  background: #f2c14e;
+}
+
+.y2k-mini-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.y2k-mini-inner {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.y2k-mini-photo {
+  height: 115px;
+  border: 1.5px solid var(--y2k-ink);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f5efe2;
+}
+
+.y2k-mini-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.y2k-photo-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #4b3a29;
+}
+
+.y2k-photo-fallback span {
+  font-size: 1.8rem;
+}
+
+.y2k-meta-tag {
+  display: inline-block;
+  background: #f2c14e;
+  border: 1.5px solid var(--y2k-ink);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+/* ---------- Mini Wooden Bookshelf Inside Modal ---------- */
+
+.mini-bookshelf-case {
+  background: #d8b589;
+  border: 2.5px solid var(--wood-dark);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: inset 0 0 14px rgba(94, 65, 40, 0.28);
+}
+
+.shelf-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 8px 6px;
+  border-bottom: 7px solid #ecd2ad;
+  box-shadow: 0 3px 0 var(--wood-dark);
+  margin-bottom: 10px;
+}
+
+.shelf-row:last-child {
+  margin-bottom: 0;
+}
+
+.shelf-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #3b2614;
+  min-width: 110px;
+  align-self: center;
+}
+
+.shelf-items {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.shelf-book {
+  padding: 7px 9px;
+  min-height: 50px;
+  border-radius: 4px 6px 2px 2px;
+  border: 2px solid #222222;
+  color: #fffdf8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.shelf-book:hover,
+.shelf-book.is-selected {
+  transform: translateY(-5px);
+}
+
+.book-coral  { background: #c75b4c; }
+.book-teal   { background: #267873; }
+.book-indigo { background: #3f4b7a; }
+.book-amber  { background: #c5882b; }
+.book-sage   { background: #5a7d65; }
+.book-plum   { background: #6b4c6e; }
+
+.shelf-trinket {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.y2k-note-box {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 2px dashed #5e4128;
+  font-size: 0.88rem;
+  color: #3b2614;
 }
 
 /* ---------- 3D CSS Card Flip Gallery ---------- */
 
+.y2k-filter-btn {
+  border: 2px solid var(--y2k-ink);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.y2k-filter-btn.active {
+  background: #f2c14e;
+}
+
 .card-flip-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
 }
 
 .flip-card {
   perspective: 1000px;
-  height: 245px;
+  height: 240px;
   cursor: pointer;
   outline: none;
 }
@@ -501,32 +852,37 @@ body.night-mode .vinyl-player {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
-  border-radius: 12px;
-  border: 2.5px solid #2b2d30;
+  border-radius: 10px;
+  border: 2px solid var(--y2k-ink);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 10px;
-  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.16);
+  box-shadow: 3px 3px 0 var(--y2k-ink);
 }
 
 .flip-card-front {
-  background: #fdf9ee;
+  background: #ffffff;
 }
 
-.flip-card-front img {
+.flip-card-front img,
+.flip-back-img {
   width: 100%;
   height: 150px;
   object-fit: cover;
   border-radius: 6px;
-  border: 1.5px solid #2b2d30;
+  border: 1.5px solid var(--y2k-ink);
+}
+
+.flip-back-img {
+  height: 100%;
 }
 
 .flip-card-art-placeholder {
   height: 145px;
   border-radius: 8px;
-  border: 1.5px dashed #555;
+  border: 1.5px dashed #555555;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -545,8 +901,7 @@ body.night-mode .vinyl-player {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
@@ -569,95 +924,12 @@ body.night-mode .vinyl-player {
   font-weight: 700;
 }
 
-/* ---------- Mini Wooden Bookshelf Modal ---------- */
-
-.mini-bookshelf-case {
-  background: #d8b589;
-  border: 3px solid var(--wood-dark);
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: inset 0 0 18px rgba(94, 65, 40, 0.28);
-}
-
-.shelf-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 10px 6px;
-  border-bottom: 8px solid #ecd2ad;
-  box-shadow: 0 3px 0 var(--wood-dark);
-  margin-bottom: 10px;
-}
-
-.shelf-row:last-child {
-  margin-bottom: 0;
-}
-
-.shelf-label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #3b2614;
-  min-width: 105px;
-  align-self: center;
-}
-
-.shelf-items {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.shelf-book {
-  padding: 8px 10px;
-  min-height: 54px;
-  border-radius: 4px 6px 2px 2px;
-  border: 2px solid #2b2d30;
-  color: #fffdf8;
-  font-size: 0.78rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  transition: transform 0.18s ease;
-}
-
-.shelf-book:hover,
-.shelf-book:focus {
-  transform: translateY(-5px);
-  outline: none;
-}
-
-.book-coral  { background: #c75b4c; }
-.book-teal   { background: #267873; }
-.book-indigo { background: #3f4b7a; }
-.book-amber  { background: #c5882b; }
-.book-sage   { background: #5a7d65; }
-.book-plum   { background: #6b4c6e; }
-
-.shelf-trinket {
-  font-size: 1.55rem;
-  line-height: 1;
-  user-select: none;
-}
-
-.shelf-note-preview {
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #f9f3e3;
-  border: 1.5px dashed #8b6548;
-  font-size: 0.9rem;
-  color: #3b2614;
-}
-
-@media (max-width: 640px) {
-  .vinyl-player {
-    left: 10px;
-    bottom: 10px;
-    padding: 8px 10px;
+@media (max-width: 720px) {
+  .door-scene {
+    transform: translateX(-8%);
   }
-  .track-title {
-    max-width: 110px;
+  .cassette-wall {
+    left: 78%;
+    width: 32%;
   }
 }
