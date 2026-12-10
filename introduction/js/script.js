@@ -308,7 +308,7 @@ document.querySelectorAll(".shelf-book").forEach(function (book) {
 // ---------- Private Mailbox Beside the Door ----------
 // To receive letters privately in your email/dashboard (invisible to visitors),
 // paste your free Formspree or Web3Forms endpoint URL below:
-const MAILBOX_ENDPOINT = "";
+const MAILBOX_ENDPOINT = "https://formspree.io/f/xaejqzvg";
 
 const mailboxForm = document.getElementById("mailboxForm");
 const mailboxSuccess = document.getElementById("mailboxSuccess");
